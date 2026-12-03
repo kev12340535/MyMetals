@@ -4,577 +4,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101416">
+<meta name="theme-color" content="#111318">
 <title>My Precious Metals</title>
-<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 <style>
 :root{
- --bg:#101416;--panel:#191f20;--panel2:#222a2a;--line:#303a38;
- --text:#f2f3ef;--muted:#929d98;--gold:#d8b66b;--gold2:#f1d99b;
- --green:#65c99a;--red:#e77b76;--shadow:0 12px 30px #0004;
+ --bg:#111318;--panel:#1b1f27;--panel2:#242a34;--text:#f2f3f5;
+ --muted:#929ba9;--line:#303744;--gold:#e5bd69;--silver:#b9c6d1;
+ --green:#40c98a;--red:#f07878;--blue:#77a9ee;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34402f 0%,#101416 52%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:0 0 85px}
-button,input,select,textarea{font:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:920px;margin:auto;padding:12px 13px}
-header{display:flex;justify-content:space-between;align-items:center;margin:5px 0 15px}
-.brand{font-size:12px;letter-spacing:2.4px;color:var(--gold);font-weight:800}
-.brand span{font-size:21px;margin-right:6px}
-.header-actions{display:flex;gap:8px}
-.icon-btn{width:40px;height:40px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff15;color:var(--text);font-size:18px}
-h1{font-size:23px;letter-spacing:-.7px;margin:5px 0 3px}
-.sub{font-size:11px;color:var(--muted)}
-.hero{position:relative;overflow:hidden;padding:17px 19px;border-radius:21px;background:linear-gradient(135deg,#51462c,#292a21 55%,#1d2522);border:1px solid #c5a35b55;box-shadow:var(--shadow);margin-bottom:10px}
-.hero:after{content:"◈";position:absolute;right:13px;top:-29px;font-size:140px;color:#ffffff0b;pointer-events:none}
-.hero-label{font-size:11px;color:#e7d8b3}
-.hero-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:7px 0 5px}
-.hero-foot{font-size:11px;color:#e0d4b8}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.metric{background:linear-gradient(145deg,#202827,#171e1e);border:1px solid var(--line);border-radius:15px;padding:11px;min-width:0}
-.metric-label{font-size:10px;color:var(--muted)}
-.metric-value{font-size:17px;font-weight:750;margin-top:6px;overflow-wrap:anywhere}
-.metric-note{font-size:10px;color:var(--muted);margin-top:4px}
-.section{background:#191f20dd;border:1px solid var(--line);border-radius:18px;padding:13px;margin:10px 0;box-shadow:0 6px 20px #0002}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
-h2{font-size:15px;margin:0;font-weight:750}
-h3{font-size:13px;margin:0 0 8px}
-.muted{color:var(--muted);font-size:11px}
-.metal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.metal-card{padding:12px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#252c2a,#1a2020);min-width:0;text-align:left;color:var(--text);width:100%;display:block}
-.metal-card:active{transform:scale(.98)}
-.metal-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
-.metal-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0}
-.metal-price{font-size:18px;font-weight:800;margin-top:9px}
+header{padding:16px;position:sticky;top:0;background:rgba(17,19,24,.96);backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:19px;margin:0;font-weight:800}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
+main{max-width:680px;margin:auto;padding:13px 13px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.btn{border:0;border-radius:10px;padding:10px 12px;background:var(--gold);color:#171717;font-weight:750}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#46272b;color:#ffaaaa}
+.btn.small{padding:6px 9px;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metal-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(145deg,#222832,#191d24);text-align:left;color:var(--text);width:100%}
+.metal-card:active{transform:scale(.985)}
+.metal-name{font-size:13px;font-weight:800}
+.metal-price{font-size:19px;font-weight:850;margin-top:10px;white-space:nowrap}
 .metal-unit{font-size:10px;color:var(--muted);margin-top:3px}
-.metal-hint{font-size:10px;color:var(--gold);margin-top:7px}
-.btn{border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,#eed18b,#c49b4c);color:#171a16;font-size:12px;font-weight:800}
-.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text)}
-.btn.danger{background:#4b2929;color:#ffd9d5}
-.btn.small{padding:7px 10px;font-size:10px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#111817;color:var(--text);padding:11px;border-radius:11px;margin:5px 0 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:150px;font-family:monospace;font-size:12px;resize:vertical}
-label{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.view{display:none}.view.active{display:block}
-.back-btn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#ffffff0b;color:var(--gold2);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
-.detail-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.detail-stat{background:#111817;border:1px solid var(--line);border-radius:13px;padding:11px}
-.detail-stat small{display:block;color:var(--muted);font-size:10px}
-.detail-stat strong{display:block;font-size:16px;margin-top:5px}
-.stock-list{margin-top:7px}
-.stock-row{padding:12px 0;border-top:1px solid var(--line)}
-.stock-row:first-child{border-top:0}
-.stock-row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.stock-name{font-size:12px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
-.stock-value{text-align:right;font-size:13px;font-weight:800;white-space:nowrap}
-.stock-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
-.stock-detail{background:#111817;border-radius:9px;padding:7px 6px;min-width:0}
-.stock-detail small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
-.stock-detail strong{font-size:11px;display:block;overflow-wrap:anywhere}
-.stock-change{font-size:11px;font-weight:750;margin-top:8px}
-.stock-actions{display:flex;gap:6px;margin-top:8px}
-.empty{text-align:center;padding:25px 12px;color:var(--muted)}
-.empty-symbol{font-size:27px;color:var(--gold);margin-bottom:8px}
-.empty strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}
-.status{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.5}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#151b1bea;backdrop-filter:blur(20px);border-top:1px solid #ffffff16;padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-.nav-inner{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.nav-btn{border:0;background:transparent;color:var(--muted);padding:6px 3px;border-radius:12px;font-size:10px}
-.nav-btn span{display:block;font-size:18px;margin-bottom:3px}
-.nav-btn.active{color:var(--gold);background:#d8b66b12}
-.modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:10px}
-.modal-box{width:100%;max-width:650px;max-height:93vh;overflow:auto;background:#1a2221;border:1px solid #ffffff20;border-radius:22px;padding:18px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.metal-weight{font-size:11px;color:var(--muted);margin-top:10px}
+.metal-move{font-size:11px;margin-top:7px;font-weight:750}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.gold{background:var(--gold)}.silver{background:var(--silver)}
+.section-title{font-size:13px;font-weight:800;margin:3px 0 10px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel2);border-radius:11px;padding:10px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:10px}
+.stat strong{display:block;font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+.performance-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.performance{background:var(--panel2);border-radius:11px;padding:10px;min-width:0}
+.performance small{font-size:10px;color:var(--muted);display:block}
+.performance strong{display:block;font-size:15px;margin-top:5px;white-space:nowrap}
+.performance .percent{font-size:10px;margin-top:3px}
+.positive{color:var(--green)}.negative{color:var(--red)}
+.neutral{color:var(--muted)}
+.stock-row{padding:9px 0;border-top:1px solid var(--line)}
+.stock-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stock-name{font-size:12px;font-weight:750;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.stock-value{font-size:12px;font-weight:800;white-space:nowrap}
+.stock-details{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:5px}
+.stock-detail{font-size:10px;color:var(--muted)}
+.stock-detail strong{color:var(--text);font-weight:700}
+.stock-change{font-size:10px;margin-top:5px}
+.stock-actions{display:flex;gap:5px;margin-top:5px}
+.stock-actions .btn{padding:5px 8px;font-size:10px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);outline:none}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.form-grid .full{grid-column:1/-1}
 .hidden{display:none!important}
-.privacy-on .private{filter:blur(9px);user-select:none}
-.privacy-on .private-name{color:transparent!important;text-shadow:0 0 9px #fff}
-.privacy-on .private-value,.privacy-on .private-info,.privacy-on .private-price{color:transparent!important;text-shadow:0 0 9px #fff}
-.preview-box{background:#111817;border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:12px}
-.good{color:var(--green)}.bad{color:var(--red)}
-footer{text-align:center;color:var(--muted);font-size:9px;padding:14px}
-@media(min-width:650px){
- .metrics{grid-template-columns:repeat(4,1fr)}
- .metal-grid{grid-template-columns:repeat(4,1fr)}
-}
+.back{margin-bottom:12px}
+.page-title{font-size:20px;font-weight:850;margin:3px 0 4px}
+.price-line{font-size:23px;font-weight:850;margin:8px 0}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:12px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:14px}
+#modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:600px;max-height:90vh;overflow:auto}
+.modal-title{font-size:17px;font-weight:850;margin-bottom:8px}
+.private.blurred{filter:blur(6px);user-select:none}
+.info-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:9px}
+@media(min-width:600px){#modal{align-items:center}.modal-box{border-radius:18px}}
 </style>
 </head>
-<body class="privacy-on">
-<div class="app">
+<body>
+
 <header>
- <div>
-  <div class="brand"><span>◈</span> MY PRECIOUS METALS</div>
-  <div class="sub">Dein persönliches Edelmetall-Portfolio</div>
- </div>
- <div class="header-actions">
-  <button class="icon-btn" onclick="togglePrivacy()" id="privacyBtn" title="Blickschutz">◉</button>
-  <button class="icon-btn" onclick="refreshPrices()" title="Kurse aktualisieren">↻</button>
+ <div class="head">
+  <div>
+   <h1>My Precious Metals</h1>
+   <div class="sub">Dein Edelmetall-Bestand</div>
+  </div>
+  <button class="btn secondary small" onclick="togglePrivacy()" id="privacyBtn">🙈 Privat</button>
  </div>
 </header>
 
-<!-- STARTSEITE -->
-<div class="view active" id="view-dashboard">
- <div class="hero">
-  <div class="hero-label">GESAMTWERT DEINES PORTFOLIOS</div>
-  <div class="hero-value private private-value" id="heroValue">0,00 €</div>
-  <div class="hero-foot">Aktueller rechnerischer Materialwert</div>
+<main>
+<section id="homePage">
+
+ <div class="row" style="margin-bottom:9px">
+  <div class="section-title">Aktuelle Livekurse</div>
+  <span class="small muted" id="priceStatus">Lade Kurse …</span>
  </div>
 
- <div class="metrics">
-  <div class="metric">
-   <div class="metric-label">Einkaufswert</div>
-   <div class="metric-value private private-value" id="buyValue">0,00 €</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">Gewinn / Verlust</div>
-   <div class="metric-value private private-value" id="profitValue">0,00 €</div>
-   <div class="metric-note private private-value" id="profitPercent">0,00 %</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">Gesamtgewicht</div>
-   <div class="metric-value private private-info" id="totalWeight">0 g</div>
-  </div>
-  <div class="metric">
-   <div class="metric-label">Artikel im Bestand</div>
-   <div class="metric-value private private-info" id="itemCount">0</div>
-  </div>
- </div>
+ <div class="cards" id="metalCards"></div>
 
- <div class="section">
-  <div class="section-head">
-   <h2>Meine Edelmetalle</h2>
-   <span class="muted">Antippen für Details</span>
-  </div>
-  <div class="metal-grid" id="metalCards"></div>
- </div>
-</div>
-
-<!-- METALL-DETAILSEITE -->
-<div class="view" id="view-metal">
- <button class="back-btn" onclick="backToDashboard()">← Zurück zur Übersicht</button>
- <div class="section">
-  <div class="section-head">
-   <div>
-    <h2 id="detailTitle">Goldbestand</h2>
-    <div class="muted" id="detailSubtitle">Alle Artikel dieses Edelmetalls</div>
+ <div class="panel" style="margin-top:11px">
+  <div class="section-title">Gewinn / Verlust – Kursentwicklung</div>
+  <div class="performance-grid">
+   <div class="performance">
+    <small>Heute</small>
+    <strong id="perfDay" class="neutral">–</strong>
+    <div id="perfDayPct" class="percent neutral">Vergleichsdaten fehlen</div>
    </div>
-   <button class="btn small" onclick="openForm(null,currentMetal)">＋ Artikel</button>
-  </div>
-  <div class="detail-summary">
-   <div class="detail-stat">
-    <small>Aktueller Gesamtwert</small>
-    <strong class="private private-value" id="detailValue">0,00 €</strong>
+   <div class="performance">
+    <small>Diese Woche</small>
+    <strong id="perfWeek" class="neutral">–</strong>
+    <div id="perfWeekPct" class="percent neutral">Vergleichsdaten fehlen</div>
    </div>
-   <div class="detail-stat">
-    <small>Gesamtgewicht</small>
-    <strong class="private private-info" id="detailWeight">0 g</strong>
+   <div class="performance">
+    <small>Dieser Monat</small>
+    <strong id="perfMonth" class="neutral">–</strong>
+    <div id="perfMonthPct" class="percent neutral">Vergleichsdaten fehlen</div>
+   </div>
+   <div class="performance">
+    <small>Dieses Jahr</small>
+    <strong id="perfYear" class="neutral">–</strong>
+    <div id="perfYearPct" class="percent neutral">Vergleichsdaten fehlen</div>
    </div>
   </div>
-  <div class="stock-list" id="metalItems"></div>
+  <div class="info-note">Die Berechnung zeigt die Kursveränderung deines heutigen Bestands gegenüber dem jeweiligen gespeicherten Vergleichskurs. Sie berücksichtigt nicht, wann du die Artikel gekauft hast.</div>
  </div>
-</div>
 
-<!-- BESTAND -->
-<div class="view" id="view-stock">
- <div class="section">
-  <div class="section-head">
-   <h2>Mein gesamter Bestand</h2>
-   <button class="btn small" onclick="openForm()">＋ Hinzufügen</button>
+ <div class="panel">
+  <div class="section-title">Gesamtübersicht</div>
+  <div class="stat-grid">
+   <div class="stat"><small>Gesamtgewicht</small><strong id="totalWeight">0 g</strong></div>
+   <div class="stat"><small>Aktueller Gesamtwert</small><strong class="private" id="totalValue">0,00 €</strong></div>
+   <div class="stat"><small>Investiert</small><strong class="private" id="totalPurchase">0,00 €</strong></div>
+   <div class="stat"><small>Gesamtgewinn / Verlust seit Kauf</small><strong class="private" id="totalProfit">0,00 €</strong></div>
   </div>
-  <input id="search" placeholder="Artikel suchen …" oninput="renderItems()">
-  <div id="items"></div>
  </div>
-</div>
 
-<!-- KURSE -->
-<div class="view" id="view-prices">
- <div class="section">
-  <div class="section-head">
-   <h2>Aktuelle Edelmetallkurse</h2>
-   <button class="btn small" onclick="refreshPrices()">↻ Aktualisieren</button>
+ <div class="panel">
+  <div class="row">
+   <div class="section-title">Verwaltung</div>
+   <button class="btn small" onclick="openForm()">＋ Artikel</button>
   </div>
-  <div class="metal-grid" id="priceCards"></div>
-  <div class="status" id="priceStatus">Kurse werden geladen …</div>
- </div>
- <div class="section">
-  <h2>Zur Berechnung</h2>
-  <p class="muted">Die Bewertung basiert auf Spot-Referenzkursen und dem Feingehalt deiner Artikel. Händleraufschläge, Sammlerwert, Zustand und Verkaufsgebühren sind nicht enthalten. Die Kurse können zeitverzögert sein.</p>
- </div>
-</div>
-
-<!-- MEHR -->
-<div class="view" id="view-more">
- <div class="section">
-  <h2>Artikel verwalten</h2>
-  <p class="muted">Füge neue Edelmetalle hinzu oder übernimm deinen Bestand direkt aus Apple-Notizen.</p>
   <div class="actions">
-   <button class="btn" onclick="openForm()">＋ Artikel hinzufügen</button>
-   <button class="btn secondary" onclick="openImport()">Notiz-Text importieren</button>
+   <button class="btn secondary small" onclick="downloadBackup()">⬇ JSON-Backup</button>
+   <button class="btn secondary small" onclick="$('backupFile').click()">⬆ Backup laden</button>
+   <button class="btn secondary small" onclick="refreshPrices()">↻ Kurse aktualisieren</button>
   </div>
+  <input type="file" id="backupFile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
  </div>
- <div class="section">
-  <h2>Datensicherung</h2>
-  <p class="muted">Erstelle einen lesbaren Word-Bericht oder eine vollständige Datensicherung.</p>
-  <div class="actions">
-   <button class="btn" onclick="exportWord()">Word-Datei erstellen (.docx)</button>
-   <button class="btn secondary" onclick="exportJSON()">App-Backup speichern</button>
-   <button class="btn secondary" onclick="$('backupFile').click()">App-Backup laden</button>
-   <input class="hidden" type="file" id="backupFile" accept=".json,application/json" onchange="importJSON(event)">
-  </div>
-  <div class="status" id="backupStatus"></div>
- </div>
- <div class="section">
-  <h2>Kurse und Blickschutz</h2>
-  <div class="actions">
-   <button class="btn secondary" onclick="refreshPrices()">↻ Kurse aktualisieren</button>
-   <button class="btn secondary" onclick="togglePrivacy()">Blickschutz umschalten</button>
-  </div>
-  <div class="status">Beim Öffnen und Zurückkehren in die App werden die Kurse neu abgerufen. Der Blickschutz ist bei jedem Neustart automatisch aktiv.</div>
- </div>
- <div class="section">
-  <h2>Hinweis</h2>
-  <p class="muted">Deine Artikel werden lokal in diesem Browser gespeichert. Erstelle regelmäßig ein Backup, damit deine Daten bei einem Gerätewechsel erhalten bleiben.</p>
- </div>
-</div>
-<footer>MY PRECIOUS METALS · PRIVATE PORTFOLIO</footer>
-</div>
+ <div class="footer">Deine Daten werden lokal auf diesem Gerät gespeichert.</div>
+</section>
 
-<nav class="bottom-nav">
- <div class="nav-inner">
-  <button class="nav-btn active" onclick="showView('dashboard',this)"><span>◈</span>Übersicht</button>
-  <button class="nav-btn" onclick="showView('stock',this)"><span>▤</span>Bestand</button>
-  <button class="nav-btn" onclick="showView('prices',this)"><span>↗</span>Kurse</button>
-  <button class="nav-btn" onclick="showView('more',this)"><span>•••</span>Mehr</button>
+<section id="detailPage" class="hidden">
+ <button class="btn secondary small back" onclick="goHome()">← Zurück zur Übersicht</button>
+ <div class="page-title" id="detailTitle">Gold</div>
+ <div class="muted small" id="detailSubtitle">Dein Bestand</div>
+ <div class="panel" style="margin-top:12px">
+  <div class="muted small">Aktueller Livekurs pro Gramm</div>
+  <div class="price-line" id="detailPrice">–</div>
+  <div class="stat-grid">
+   <div class="stat"><small>Bestand</small><strong id="detailWeight">0 g</strong></div>
+   <div class="stat"><small>Aktueller Wert</small><strong class="private" id="detailValue">0,00 €</strong></div>
+  </div>
  </div>
-</nav>
+ <div class="row" style="margin:15px 0 8px">
+  <div class="section-title">Meine Artikel</div>
+  <button class="btn small" onclick="openForm(null,currentMetal)">＋ Hinzufügen</button>
+ </div>
+ <div class="panel" id="detailItems"></div>
+</section>
+</main>
 
-<div class="modal hidden" id="modal">
+<div id="modal" class="hidden" onclick="if(event.target===this)closeForm()">
  <div class="modal-box">
-  <div class="modal-head">
-   <h2 id="modalTitle">Artikel</h2>
-   <button class="icon-btn" onclick="closeModal()">✕</button>
+  <div class="row">
+   <div class="modal-title" id="formTitle">Artikel hinzufügen</div>
+   <button class="btn secondary small" onclick="closeForm()">✕</button>
   </div>
-  <div id="modalContent"></div>
+  <form id="itemForm" onsubmit="saveItem(event)">
+   <input type="hidden" id="itemId">
+   <div class="form-grid">
+    <div class="full">
+     <label for="itemType">Edelmetall</label>
+     <select id="itemType"><option value="gold">Gold</option><option value="silver">Silber</option></select>
+    </div>
+    <div class="full">
+     <label for="itemName">Artikelname</label>
+     <input id="itemName" required placeholder="z. B. Krügerrand 1 oz">
+    </div>
+    <div>
+     <label for="itemWeight">Gewicht in Gramm</label>
+     <input id="itemWeight" type="number" min="0.001" step="0.001" required placeholder="31.1">
+    </div>
+    <div>
+     <label for="itemPurity">Feingehalt</label>
+     <input id="itemPurity" type="number" min="1" max="1000" step="0.1" value="999.9">
+    </div>
+    <div>
+     <label for="itemQty">Anzahl</label>
+     <input id="itemQty" type="number" min="1" step="1" value="1" required>
+    </div>
+    <div>
+     <label for="itemPurchase">Gesamter Kaufpreis (€)</label>
+     <input id="itemPurchase" type="number" min="0" step="0.01" required placeholder="z. B. 2150">
+    </div>
+    <div class="full">
+     <label for="itemDate">Kaufdatum</label>
+     <input id="itemDate" type="date">
+    </div>
+    <div class="full">
+     <label for="itemNote">Notiz (optional)</label>
+     <input id="itemNote" placeholder="Händler, Zustand …">
+    </div>
+   </div>
+   <div class="actions" style="margin-top:16px">
+    <button class="btn" type="submit">Speichern</button>
+    <button class="btn secondary" type="button" onclick="closeForm()">Abbrechen</button>
+   </div>
+  </form>
  </div>
 </div>
 
 <script>
-const STORAGE_KEY="precious_metals_portfolio_v4";
-const PRICE_KEY="precious_metals_prices_v4";
-const OUNCE=31.1034768;
+"use strict";
+
+const STORAGE_KEY="precious_metals_portfolio_v5";
+const PRICE_KEY="precious_metals_prices_v5";
+const HISTORY_KEY="precious_metals_history_v1";
+
 const METALS={
  gold:{name:"Gold",symbol:"XAU",color:"#e5bd69"},
- silver:{name:"Silber",symbol:"XAG",color:"#b9c6d1"},
- platinum:{name:"Platin",symbol:"XPT",color:"#a7b6bd"},
- palladium:{name:"Palladium",symbol:"XPD",color:"#b6a4d5"}
+ silver:{name:"Silber",symbol:"XAG",color:"#b9c6d1"}
 };
-let items=[],prices={},editingId=null,pendingImport=[],currentMetal="gold";
-const $=id=>document.getElementById(id);
-const n=v=>Number(String(v??"").replace(",", "."))||0;
-const money=v=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(Number(v)||0);
-const grams=v=>Number(v||0).toLocaleString("de-DE",{maximumFractionDigits:3})+" g";
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(Array.isArray(a))items=a}catch(e){items=[]}
-try{prices=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}")}catch(e){prices={}}
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
-function purityFactor(x){return Math.max(0,Math.min(1000,n(x.purity||999.9)))/1000}
-function qty(x){return Math.max(1,n(x.qty||1))}
-function value(x){return n(x.weight)*purityFactor(x)*n(prices[x.type]?.eurGram)*qty(x)}
-function purchase(x){return n(x.buyPrice)*qty(x)}
-function totalWeight(x){return n(x.weight)*qty(x)}
 
-function showView(name,button){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- $("view-"+name).classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(v=>v.classList.remove("active"));
- if(button)button.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+let items=[];
+let prices={gold:0,silver:0,eurUsd:0.92,updated:null};
+let history=[];
+let currentMetal="gold";
+let privacy=true;
+
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const grams=n=>new Intl.NumberFormat("de-DE",{maximumFractionDigits:3}).format(Number(n)||0)+" g";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function loadData(){
+ try{items=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(!Array.isArray(items))items=[];}catch{items=[];}
+ try{prices={...prices,...JSON.parse(localStorage.getItem(PRICE_KEY)||"{}")};}catch{}
+ try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");if(!Array.isArray(history))history=[];}catch{history=[];}
 }
-function backToDashboard(){
- showView("dashboard",document.querySelector(".nav-btn"));
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}
+function savePrices(){localStorage.setItem(PRICE_KEY,JSON.stringify(prices));}
+function saveHistory(){localStorage.setItem(HISTORY_KEY,JSON.stringify(history));}
+
+function totalWeight(x){return (Number(x.weight)||0)*(Number(x.qty)||1)*(Number(x.purity)||999.9)/1000;}
+function purchase(x){return Number(x.purchase)||0;}
+function value(x){return totalWeight(x)*(Number(prices[x.type])||0);}
+function metalItems(type){return items.filter(x=>x.type===type);}
+function metalWeight(type){return metalItems(type).reduce((s,x)=>s+totalWeight(x),0);}
+function metalValue(type){return metalWeight(type)*(Number(prices[type])||0);}
+function metalPurchase(type){return metalItems(type).reduce((s,x)=>s+purchase(x),0);}
+
+function todayKey(date=new Date()){
+ return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
 }
-function openMetal(key){
- currentMetal=key;
- renderMetalDetail();
- showView("metal",null);
+function saveDailySnapshot(){
+ if(!prices.gold||!prices.silver)return;
+ const key=todayKey();
+ const existing=history.findIndex(x=>x.date===key);
+ const snap={date:key,gold:Number(prices.gold),silver:Number(prices.silver)};
+ if(existing>=0)history[existing]=snap;
+ else history.push(snap);
+ history.sort((a,b)=>a.date.localeCompare(b.date));
+ if(history.length>800)history=history.slice(-800);
+ saveHistory();
 }
-function togglePrivacy(){
- document.body.classList.toggle("privacy-on");
- $("privacyBtn").textContent=document.body.classList.contains("privacy-on")?"◉":"◎";
+function periodStart(kind){
+ const d=new Date();
+ if(kind==="day")d.setDate(d.getDate()-1);
+ if(kind==="week"){
+  const day=d.getDay()||7;
+  d.setDate(d.getDate()-day+1);
+ }
+ if(kind==="month")d.setDate(1);
+ if(kind==="year"){d.setMonth(0,1);}
+ return todayKey(d);
+}
+function getBaseline(kind){
+ const start=periodStart(kind);
+ const today=todayKey();
+ const candidates=history.filter(x=>x.date>=start&&x.date<today);
+ if(candidates.length)return candidates[0];
+ return null;
+}
+function performanceValue(base){
+ if(!base)return null;
+ const goldWeight=metalWeight("gold");
+ const silverWeight=metalWeight("silver");
+ const oldValue=goldWeight*Number(base.gold||0)+silverWeight*Number(base.silver||0);
+ const newValue=goldWeight*Number(prices.gold||0)+silverWeight*Number(prices.silver||0);
+ const diff=newValue-oldValue;
+ return {diff,pct:oldValue?diff/oldValue*100:0,date:base.date};
+}
+function renderPerformance(){
+ const periods=[
+  ["day","perfDay","perfDayPct"],
+  ["week","perfWeek","perfWeekPct"],
+  ["month","perfMonth","perfMonthPct"],
+  ["year","perfYear","perfYearPct"]
+ ];
+ periods.forEach(([kind,valueId,pctId])=>{
+  const result=performanceValue(getBaseline(kind));
+  const valueEl=$(valueId),pctEl=$(pctId);
+  if(!result){
+   valueEl.textContent="Noch keine Daten";
+   valueEl.className="neutral";
+   pctEl.textContent="Historie wird aufgebaut";
+   pctEl.className="percent neutral";
+   return;
+  }
+  const sign=result.diff>=0?"+":"";
+  valueEl.textContent=sign+money(result.diff);
+  valueEl.className=result.diff>=0?"positive":"negative";
+  pctEl.textContent=(result.diff>=0?"+":"")+result.pct.toFixed(2)+" % · seit "+new Date(result.date+"T12:00:00").toLocaleDateString("de-DE");
+  pctEl.className="percent "+(result.diff>=0?"positive":"negative");
+ });
 }
 
 function render(){
- const current=items.reduce((s,x)=>s+value(x),0);
- const buy=items.reduce((s,x)=>s+purchase(x),0);
+ renderMetalCards();
  const weight=items.reduce((s,x)=>s+totalWeight(x),0);
- const profit=current-buy,pct=buy?profit/buy*100:0;
- $("heroValue").textContent=money(current);
- $("buyValue").textContent=money(buy);
- $("profitValue").textContent=money(profit);
- $("profitValue").style.color=profit>=0?"var(--green)":"var(--red)";
- $("profitPercent").textContent=(pct>=0?"+":"")+pct.toFixed(2)+" %";
+ const val=items.reduce((s,x)=>s+value(x),0);
+ const buy=items.reduce((s,x)=>s+purchase(x),0);
  $("totalWeight").textContent=grams(weight);
- $("itemCount").textContent=items.reduce((s,x)=>s+qty(x),0);
- renderMetalCards();renderPriceCards();renderItems();
- if($("view-metal").classList.contains("active"))renderMetalDetail();
+ $("totalValue").textContent=money(val);
+ $("totalPurchase").textContent=money(buy);
+ $("totalProfit").textContent=(val-buy>=0?"+":"")+money(val-buy);
+ $("totalProfit").style.color=val-buy>=0?"var(--green)":"var(--red)";
+ renderPerformance();
+ if(!$("detailPage").classList.contains("hidden"))renderDetail();
+ applyPrivacy();
 }
 
 function renderMetalCards(){
- $("metalCards").innerHTML=Object.entries(METALS).map(([key,m])=>{
-  const list=items.filter(x=>x.type===key);
-  const weight=list.reduce((s,x)=>s+totalWeight(x),0);
-  const val=list.reduce((s,x)=>s+value(x),0);
-  return `<button class="metal-card" onclick="openMetal('${key}')">
-   <div class="metal-top"><span class="metal-dot" style="background:${m.color}"></span>${m.name}</div>
-   <div class="metal-price private private-value">${money(val)}</div>
-   <div class="metal-unit private private-info">${grams(weight)} im Bestand</div>
-   <div class="metal-hint">Bestand ansehen →</div>
+ $("metalCards").innerHTML=Object.entries(METALS).map(([type,m])=>{
+  const change=priceChange(type);
+  return `<button class="metal-card" onclick="openMetal('${type}')">
+   <div class="metal-name"><span class="dot ${type}"></span>${m.name}</div>
+   <div class="metal-price">${money(prices[type])}</div>
+   <div class="metal-unit">pro Gramm · Livekurs</div>
+   <div class="metal-move ${change===null?"neutral":change>=0?"positive":"negative"}">
+    ${change===null?"Tagesvergleich wird aufgebaut":(change>=0?"▲ +":"▼ ")+change.toFixed(2)+" % zum Vortag"}
+   </div>
+   <div class="metal-weight">${grams(metalWeight(type))} im Bestand</div>
   </button>`;
  }).join("");
 }
-
-function renderMetalDetail(){
- const key=currentMetal,m=METALS[key];
- const list=items.filter(x=>x.type===key);
- const weight=list.reduce((s,x)=>s+totalWeight(x),0);
- const val=list.reduce((s,x)=>s+value(x),0);
- $("detailTitle").textContent=m.name+"bestand";
- $("detailSubtitle").textContent=list.length+" Artikel · Einzelübersicht";
- $("detailValue").textContent=money(val);
- $("detailWeight").textContent=grams(weight);
- $("metalItems").innerHTML=list.length?list.map(compactItemHTML).join():emptyHTML();
+function priceChange(type){
+ const base=getBaseline("day");
+ if(!base||!Number(base[type]))return null;
+ return (Number(prices[type])-Number(base[type]))/Number(base[type])*100;
 }
 
 function compactItemHTML(x){
- const current=value(x),buy=purchase(x),diff=current-buy;
+ const current=value(x);
+ const buy=purchase(x);
+ const diff=current-buy;
  const pct=buy?diff/buy*100:0;
  const color=diff>=0?"var(--green)":"var(--red)";
  return `<div class="stock-row">
   <div class="stock-row-top">
    <div class="stock-name private private-name">${esc(x.name||METALS[x.type]?.name||"Artikel")}</div>
-   <div class="stock-value private private-value">${money(current)}</div>
+   <div class="stock-value private private-info">${grams(totalWeight(x))}</div>
   </div>
   <div class="stock-details">
-   <div class="stock-detail"><small>Gewicht</small><strong class="private private-info">${grams(totalWeight(x))}</strong></div>
-   <div class="stock-detail"><small>Bezahlt</small><strong class="private private-value">${money(buy)}</strong></div>
-   <div class="stock-detail"><small>Aktueller Wert</small><strong class="private private-value">${money(current)}</strong></div>
+   <div class="stock-detail">Bezahlt: <strong class="private private-value">${money(buy)}</strong></div>
+   <div class="stock-detail">Aktueller Wert: <strong class="private private-value">${money(current)}</strong></div>
   </div>
   <div class="stock-change private private-value" style="color:${color}">
    ${diff>=0?"+":""}${money(diff)} (${diff>=0?"+":""}${pct.toFixed(2)} %)
   </div>
   <div class="stock-actions">
-   <button class="btn secondary small" onclick="openForm('${esc(x.id)}')">Bearbeiten</button>
-   <button class="btn danger small" onclick="deleteItem('${esc(x.id)}')">Löschen</button>
+   <button class="btn secondary small" onclick="openForm('${esc(x.id)}')">✎ Bearbeiten</button>
+   <button class="btn danger small" onclick="deleteItem('${esc(x.id)}')">✕ Löschen</button>
   </div>
  </div>`;
 }
 
-function renderItems(){
- const q=($("search")?.value||"").toLowerCase();
- const found=items.filter(x=>(x.name+" "+x.type).toLowerCase().includes(q));
- $("items").innerHTML=found.length?found.map(compactItemHTML).join():emptyHTML();
+function openMetal(type){
+ if(!METALS[type])return;
+ currentMetal=type;
+ $("homePage").classList.add("hidden");
+ $("detailPage").classList.remove("hidden");
+ renderDetail();
+ window.scrollTo(0,0);
 }
-function emptyHTML(){
- return `<div class="empty"><div class="empty-symbol">◈</div><strong>Dein Bestand ist noch leer</strong>Hier erscheinen deine Edelmetalle, sobald du sie importierst oder manuell hinzufügst.</div>`;
+function goHome(){
+ $("detailPage").classList.add("hidden");
+ $("homePage").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
-function renderPriceCards(){
- $("priceCards").innerHTML=Object.entries(METALS).map(([key,m])=>{
-  const p=prices[key];
-  return `<div class="metal-card">
-   <div class="metal-top"><span class="metal-dot" style="background:${m.color}"></span>${m.name}</div>
-   <div class="metal-price private private-price">${p?money(p.eurGram):"–"}</div>
-   <div class="metal-unit">pro Gramm</div>
-  </div>`;
- }).join("");
- $("priceStatus").textContent=lastPriceUpdate?"Letzte erfolgreiche Aktualisierung: "+new Date(lastPriceUpdate).toLocaleString("de-DE"):"Noch keine erfolgreichen Kurse gespeichert.";
+function renderDetail(){
+ const m=METALS[currentMetal];
+ if(!m)return;
+ $("detailTitle").textContent=m.name;
+ $("detailSubtitle").textContent="Dein persönlicher "+m.name+"-Bestand";
+ $("detailPrice").textContent=money(prices[currentMetal])+" / g";
+ $("detailWeight").textContent=grams(metalWeight(currentMetal));
+ $("detailValue").textContent=money(metalValue(currentMetal));
+ const list=metalItems(currentMetal);
+ $("detailItems").innerHTML=list.length?list.map(compactItemHTML).join(""):'<div class="empty">Noch keine Artikel vorhanden.</div>';
 }
 
-function openForm(id=null,defaultType=null){
- editingId=id;
- const x=id?items.find(a=>String(a.id)===String(id)):null;
- $("modalTitle").textContent=x?"Artikel bearbeiten":"Neuen Artikel hinzufügen";
- $("modalContent").innerHTML=`
-  <label>Artikelbezeichnung</label><input id="fName" value="${esc(x?.name||"")}" placeholder="z. B. Goldbarren">
-  <div class="form-grid">
-   <div><label>Edelmetall</label><select id="fType">${Object.entries(METALS).map(([k,m])=>`<option value="${k}" ${(x?.type||defaultType)===k?"selected":""}>${m.name}</option>`).join("")}</select></div>
-   <div><label>Gewicht je Stück (g)</label><input id="fWeight" type="number" step="0.001" value="${x?.weight??""}"></div>
-   <div><label>Feingehalt (‰)</label><input id="fPurity" type="number" step="0.1" value="${x?.purity??999.9}"></div>
-   <div><label>Menge</label><input id="fQty" type="number" min="1" value="${x?.qty??1}"></div>
-   <div><label>Einkaufspreis je Stück (€)</label><input id="fBuy" type="number" min="0" step="0.01" value="${x?.buyPrice??""}"></div>
-   <div><label>Kaufdatum</label><input id="fDate" type="date" value="${x?.date??""}"></div>
-  </div>
-  <label>Kauf-Ort / Händler</label><input id="fLocation" value="${esc(x?.location||"")}">
-  <label>Notiz</label><textarea id="fNote">${esc(x?.note||"")}</textarea>
-  <button class="btn" style="width:100%" onclick="saveForm()">Speichern</button>`;
+function openForm(id=null,type=currentMetal){
+ const x=id?items.find(a=>a.id===id):null;
+ $("itemForm").reset();
+ $("itemId").value=x?.id||"";
+ $("formTitle").textContent=x?"Artikel bearbeiten":"Artikel hinzufügen";
+ $("itemType").value=x?.type||type||"gold";
+ $("itemName").value=x?.name||"";
+ $("itemWeight").value=x?.weight??"";
+ $("itemPurity").value=x?.purity??999.9;
+ $("itemQty").value=x?.qty??1;
+ $("itemPurchase").value=x?.purchase??"";
+ $("itemDate").value=x?.date||new Date().toISOString().slice(0,10);
+ $("itemNote").value=x?.note||"";
  $("modal").classList.remove("hidden");
 }
-function saveForm(){
- const name=$("fName").value.trim(),type=$("fType").value,weight=n($("fWeight").value);
- const purity=n($("fPurity").value),quantity=Math.floor(n($("fQty").value)),buyPrice=n($("fBuy").value);
- if(!name||weight<=0||purity<=0||purity>1000||quantity<1||buyPrice<0){alert("Bitte prüfe Bezeichnung, Gewicht, Feingehalt, Menge und Einkaufspreis.");return}
- const old=editingId?items.find(x=>String(x.id)===String(editingId)):null;
- const obj={id:old?.id??"manual-"+Date.now(),name,type,weight,purity,qty:quantity,buyPrice,date:$("fDate").value,location:$("fLocation").value.trim(),note:$("fNote").value.trim()};
- if(old)items=items.map(x=>String(x.id)===String(editingId)?obj:x);else items.push(obj);
- save();closeModal();render();
+function closeForm(){$("modal").classList.add("hidden");}
+function saveItem(e){
+ e.preventDefault();
+ const id=$("itemId").value;
+ const record={
+  id:id||crypto.randomUUID(),
+  type:$("itemType").value,
+  name:$("itemName").value.trim(),
+  weight:Number($("itemWeight").value),
+  purity:Number($("itemPurity").value)||999.9,
+  qty:Number($("itemQty").value)||1,
+  purchase:Number($("itemPurchase").value)||0,
+  date:$("itemDate").value,
+  note:$("itemNote").value.trim()
+ };
+ if(!METALS[record.type]||!record.name||record.weight<=0){alert("Bitte überprüfe deine Eingaben.");return;}
+ if(id){const i=items.findIndex(x=>x.id===id);if(i>=0)items[i]=record;}
+ else items.push(record);
+ saveData();closeForm();render();
 }
 function deleteItem(id){
- if(!confirm("Diesen Artikel wirklich löschen?"))return;
- items=items.filter(x=>String(x.id)!==String(id));save();render();
-}
-function closeModal(){$("modal").classList.add("hidden")}
-
-/* IMPORT AUS APPLE-NOTIZEN */
-function openImport(){
- $("modalTitle").textContent="Apple-Notizen importieren";
- $("modalContent").innerHTML=`
-  <p class="muted">Kopiere den kompletten Inhalt deiner Notiz und füge ihn hier ein. Der vorhandene Bestand bleibt erhalten.</p>
-  <textarea id="importText" placeholder="Hier den gesamten Notiz-Text einfügen …"></textarea>
-  <button class="btn" style="width:100%" onclick="previewImport()">Text prüfen und umwandeln</button>
-  <div id="importPreview"></div>`;
- $("modal").classList.remove("hidden");
-}
-function parseAppleText(raw){
- const start=raw.indexOf("["),end=raw.lastIndexOf("]");
- if(start<0||end<start)throw new Error("Kein JSON-Array mit [ und ] gefunden.");
- const data=JSON.parse(raw.slice(start,end+1));
- if(!Array.isArray(data))throw new Error("Der Text enthält keine Artikelliste.");
- return data;
-}
-function previewImport(){
- const target=$("importPreview");
- try{
-  const data=parseAppleText($("importText").value),valid=[],invalid=[];
-  data.forEach((x,i)=>{
-   const type=String(x.t||"").toLowerCase();
-   const obj={id:String(x.id??("notes-"+i)),type,name:String(x.name||"Ohne Bezeichnung").trim(),weight:n(x.w),purity:999.9,qty:1,buyPrice:n(x.p),date:"",location:"",note:""};
-   if(!METALS[type]||obj.weight<=0||obj.buyPrice<0){invalid.push(i+1);return}
-   valid.push(obj);
-  });
-  const known=new Set(items.map(x=>String(x.id)));
-  pendingImport=valid.filter(x=>!known.has(String(x.id)));
-  const duplicates=valid.length-pendingImport.length;
-  target.innerHTML=`<div class="preview-box"><h3>Import-Vorschau</h3>
-   <p>${valid.length} gültige Artikel erkannt</p>
-   <p class="good">${pendingImport.length} neue Artikel werden übernommen</p>
-   <p>${duplicates} bereits vorhandene IDs werden übersprungen</p>
-   <p class="bad">${invalid.length} ungültige Einträge</p>
-   ${invalid.length?`<p class="muted">Fehlerhafte Positionen: ${invalid.join(", ")}</p>`:""}
-   <button class="btn" style="width:100%;margin-top:8px" ${pendingImport.length?"":"disabled"} onclick="applyImport()">Import übernehmen</button>
-  </div>`;
- }catch(e){pendingImport=[];target.innerHTML=`<p class="bad">Der Text konnte nicht gelesen werden: ${esc(e.message)}. Bitte kopiere den gesamten Inhalt einschließlich der eckigen Klammern.</p>`}
-}
-function applyImport(){
- if(!pendingImport.length)return;
- items.push(...pendingImport);const count=pendingImport.length;pendingImport=[];
- save();closeModal();render();alert(count+" Artikel wurden importiert.");
+ const x=items.find(a=>a.id===id);
+ if(!x||!confirm(`Möchtest du „${x.name}“ wirklich löschen?`))return;
+ items=items.filter(a=>a.id!==id);saveData();render();
 }
 
-/* KURSE */
-let lastPriceUpdate=null;
-try{lastPriceUpdate=localStorage.getItem("precious_last_update")}catch(e){}
 async function fetchMetal(symbol){
- const r=await fetch("https://api.gold-api.com/price/"+symbol,{cache:"no-store"});
- if(!r.ok)throw new Error("Kursdienst nicht erreichbar");
- const d=await r.json();
- if(!Number.isFinite(Number(d.price))||Number(d.price)<=0)throw new Error("Ungültiger Kurs");
- return d;
+ const response=await fetch("https://api.gold-api.com/price/"+symbol,{cache:"no-store"});
+ if(!response.ok)throw new Error("Kursabfrage fehlgeschlagen: "+symbol);
+ const data=await response.json();
+ const price=Number(data.price);
+ if(!Number.isFinite(price)||price<=0)throw new Error("Ungültiger Kurs");
+ return price;
 }
 async function refreshPrices(){
- $("priceStatus").textContent="Kurse werden aktualisiert …";
+ $("priceStatus").textContent="Kurse werden geladen …";
  try{
-  const [gold,silver,platinum,palladium,fxResponse]=await Promise.all([
-   fetchMetal("XAU"),fetchMetal("XAG"),fetchMetal("XPT"),fetchMetal("XPD"),
+  const [gold,silver,fxResponse]=await Promise.all([
+   fetchMetal("XAU"),fetchMetal("XAG"),
    fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})
   ]);
-  if(!fxResponse.ok)throw new Error("Wechselkurs nicht verfügbar");
-  const fx=await fxResponse.json(),eur=Number(fx.rates?.EUR);
-  if(!eur)throw new Error("EUR-Wechselkurs fehlt");
-  const results={gold,silver,platinum,palladium};
-  Object.entries(results).forEach(([key,d])=>{
-   prices[key]={usdOunce:Number(d.price),eurGram:Number(d.price)*eur/OUNCE,updatedAt:new Date().toISOString()};
-  });
-  localStorage.setItem(PRICE_KEY,JSON.stringify(prices));
-  lastPriceUpdate=new Date().toISOString();
-  localStorage.setItem("precious_last_update",lastPriceUpdate);
-  $("priceStatus").textContent="Kurse erfolgreich aktualisiert · "+new Date().toLocaleString("de-DE");
- }catch(e){$("priceStatus").textContent="Aktualisierung nicht möglich. Letzte gespeicherte Kurse werden verwendet."}
- render();
+  const fx=await fxResponse.json();
+  const eurUsd=Number(fx.rates?.EUR);
+  if(!Number.isFinite(eurUsd)||eurUsd<=0)throw new Error("Wechselkurs nicht verfügbar");
+  prices.gold=gold*eurUsd;
+  prices.silver=silver*eurUsd;
+  prices.eurUsd=eurUsd;
+  prices.updated=new Date().toISOString();
+  savePrices();
+  saveDailySnapshot();
+  render();
+  $("priceStatus").textContent="Aktuell: "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+ }catch(err){
+  $("priceStatus").textContent="Kurse nicht aktualisiert";
+  console.warn(err);
+  render();
+ }
 }
 
-/* WORD-EXPORT */
-async function exportWord(){
- const status=$("backupStatus");
- if(!items.length){alert("Dein Bestand ist noch leer.");return}
- if(!window.docx){alert("Die Word-Funktion konnte nicht geladen werden. Bitte verbinde dein Gerät mit dem Internet.");return}
- try{
-  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,HeadingLevel,WidthType}=window.docx;
-  const rows=[new TableRow({children:["Artikel","Metall","Gewicht","Menge","Einkauf","Bestandswert"].map(t=>new TableCell({children:[new Paragraph({text:t,bold:true})]}))})];
-  items.forEach(x=>rows.push(new TableRow({children:[
-   new TableCell({children:[new Paragraph(String(x.name||""))]}),
-   new TableCell({children:[new Paragraph(METALS[x.type]?.name||x.type)]}),
-   new TableCell({children:[new Paragraph(String(x.weight)+" g · "+String(x.purity||999.9)+" ‰")]}),
-   new TableCell({children:[new Paragraph(String(qty(x)))]}),
-   new TableCell({children:[new Paragraph(money(purchase(x)))]}),
-   new TableCell({children:[new Paragraph(money(value(x)))]})
-  ]})));
-  const total=items.reduce((s,x)=>s+value(x),0),buys=items.reduce((s,x)=>s+purchase(x),0),weight=items.reduce((s,x)=>s+totalWeight(x),0);
-  const doc=new Document({sections:[{children:[
-   new Paragraph({text:"MY PRECIOUS METALS",heading:HeadingLevel.TITLE}),
-   new Paragraph({text:"Bestandsübersicht und Datensicherung"}),
-   new Paragraph({text:"Erstellt am: "+new Date().toLocaleString("de-DE")}),
-   new Paragraph({text:"Portfolio-Übersicht",heading:HeadingLevel.HEADING_1}),
-   new Paragraph({children:[new TextRun({text:"Aktueller Bestandswert: ",bold:true}),new TextRun(money(total))]}),
-   new Paragraph({children:[new TextRun({text:"Einkaufswert: ",bold:true}),new TextRun(money(buys))]}),
-   new Paragraph({children:[new TextRun({text:"Gewicht gesamt: ",bold:true}),new TextRun(weight.toLocaleString("de-DE")+" g")]}),
-   new Paragraph({text:"Einzelne Artikel",heading:HeadingLevel.HEADING_1}),
-   new Table({rows,width:{size:100,type:WidthType.PERCENTAGE}}),
-   new Paragraph({text:"Hinweis: Die Bestandswerte sind rechnerische Spotpreis-Schätzungen und keine garantierten Ankaufspreise."})
-  ]}]});
-  const blob=await Packer.toBlob(doc),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="My-Precious-Metals-"+new Date().toISOString().slice(0,10)+".docx";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-  status.textContent="Word-Datei wurde erstellt. Du kannst sie über das Teilen-Menü auf deinem iPhone in Dateien sichern.";
- }catch(e){console.error(e);alert("Die Word-Datei konnte nicht erstellt werden: "+e.message)}
+function downloadBackup(){
+ const backup={
+  app:"My Precious Metals",
+  version:2,
+  created:new Date().toISOString(),
+  items,
+  prices,
+  history
+ };
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="My-Precious-Metals-Backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-/* JSON-BACKUP */
-function downloadBlob(name,blob){
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function exportJSON(){
- const data={version:4,createdAt:new Date().toISOString(),items,prices,lastPriceUpdate};
- downloadBlob("My-Precious-Metals-Backup.json",new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
- $("backupStatus").textContent="App-Backup wurde erstellt. Bitte in Dateien speichern.";
-}
-function importJSON(event){
- const file=event.target.files[0];if(!file)return;
+function restoreBackup(event){
+ const file=event.target.files?.[0];
+ if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
-   if(!Array.isArray(data.items))throw new Error("Keine Artikelliste gefunden.");
-   const known=new Set(items.map(x=>String(x.id)));
-   const fresh=data.items.filter(x=>!known.has(String(x.id)));
-   items.push(...fresh);
-   if(data.prices)prices={...prices,...data.prices};
-   save();localStorage.setItem(PRICE_KEY,JSON.stringify(prices));render();
-   alert(fresh.length+" neue Artikel aus dem Backup übernommen. Vorhandene Artikel wurden nicht überschrieben.");
-  }catch(e){alert("Backup konnte nicht geladen werden: "+e.message)}
-  event.target.value="";
+   const incoming=Array.isArray(data)?data:data.items;
+   if(!Array.isArray(incoming))throw new Error("Keine Artikelliste gefunden");
+   const valid=incoming.filter(x=>x&&METALS[x.type]&&Number(x.weight)>0);
+   if(!confirm(`${valid.length} Artikel aus dem Backup übernehmen? Deine aktuelle Artikelliste wird ersetzt.`))return;
+   items=valid.map(x=>({
+    id:String(x.id||crypto.randomUUID()),
+    type:x.type,name:String(x.name||"Artikel"),
+    weight:Number(x.weight),purity:Number(x.purity)||999.9,
+    qty:Number(x.qty)||1,purchase:Number(x.purchase)||0,
+    date:x.date||"",note:x.note||""
+   }));
+   if(data.prices&&typeof data.prices==="object"){
+    prices={...prices,gold:Number(data.prices.gold)||prices.gold,silver:Number(data.prices.silver)||prices.silver};
+    savePrices();
+   }
+   if(Array.isArray(data.history)){
+    history=data.history.filter(x=>x&&x.date&&Number(x.gold)>0&&Number(x.silver)>0);
+    saveHistory();
+   }
+   saveData();render();alert("Backup erfolgreich wiederhergestellt.");
+  }catch(err){alert("Die Backup-Datei konnte nicht gelesen werden: "+err.message);}
+  finally{event.target.value="";}
  };
  reader.readAsText(file);
 }
 
-/* START */
+function togglePrivacy(){
+ privacy=!privacy;
+ $("privacyBtn").textContent=privacy?"🙈 Privat":"👁 Anzeigen";
+ applyPrivacy();
+}
+function applyPrivacy(){
+ document.querySelectorAll(".private").forEach(el=>el.classList.toggle("blurred",privacy));
+}
+
+loadData();
 render();
 refreshPrices();
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshPrices()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPrices();});
 window.addEventListener("pageshow",()=>refreshPrices());
-document.body.classList.add("privacy-on");
-$("privacyBtn").textContent="◉";
 </script>
 </body>
 </html>
