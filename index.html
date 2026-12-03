@@ -8,91 +8,72 @@
 <title>My Precious Metals</title>
 <style>
 :root{
- --bg:#10141c;
- --panel:#1a2230;
- --panel2:#222d3c;
- --line:#303d50;
- --text:#f4f6fa;
- --muted:#9ba9bc;
- --gold:#f2c46d;
- --gold2:#d99c36;
- --silver:#c3d5e8;
- --silver2:#829eb9;
- --green:#35d49a;
- --red:#ff777d;
- --blue:#6faaff;
- --purple:#ad91ff;
+ --bg:#10141c;--panel:#1a2230;--panel2:#242f40;--line:#35445a;
+ --text:#f4f6fa;--muted:#9ba9bc;--gold:#f2c46d;--gold2:#d99c36;
+ --silver:#c3d5e8;--green:#35d49a;--red:#ff777d;
+ --blue:#6faaff;--purple:#ad91ff;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- font-size:14px;
-}
-button,input,select{font:inherit}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{font-size:14px;overflow:hidden}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{
- padding:15px 16px 12px;position:sticky;top:0;z-index:10;
- background:rgba(16,20,28,.96);backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line)
+ height:64px;padding:10px 16px;position:fixed;top:0;left:0;right:0;
+ z-index:10;background:rgba(16,20,28,.97);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(14px)
 }
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font-size:19px;margin:0;font-weight:850;letter-spacing:-.4px}
-.sub{font-size:10px;color:var(--muted);margin-top:4px}
-main{max-width:680px;margin:auto;padding:13px 13px 95px}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:13px;margin-bottom:11px
+.sub{font-size:10px;color:var(--muted);margin-top:3px}
+main{
+ position:absolute;top:64px;bottom:65px;left:0;right:0;
+ max-width:680px;margin:auto;padding:12px 13px;
+ overflow-y:auto;overscroll-behavior:contain
 }
+main.home-mode{overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:9px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .muted{color:var(--muted)}
 .small{font-size:11px}
-.section-title{font-size:13px;font-weight:850;margin:2px 0 10px}
-.btn{
- border:0;border-radius:10px;padding:10px 12px;
- background:linear-gradient(135deg,var(--gold),var(--gold2));
- color:#191714;font-weight:800
-}
+.section-title{font-size:13px;font-weight:850;margin:2px 0 9px}
+.btn{border:0;border-radius:10px;padding:10px 12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#191714;font-weight:800}
 .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .btn.danger{background:#512a35;color:#ffb1b5}
 .btn.small{padding:7px 10px;font-size:11px}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .metal-card{
- border:1px solid var(--line);border-radius:16px;padding:13px;
- color:var(--text);text-align:left;width:100%;position:relative;overflow:hidden;
- background:linear-gradient(145deg,#283347,#1a2230 75%)
+ border:1px solid var(--line);border-radius:15px;padding:12px;
+ color:var(--text);text-align:left;width:100%;min-width:0;
+ background:linear-gradient(145deg,#283347,#1a2230 80%)
 }
-.metal-card.gold-card{border-color:#735b35;background:linear-gradient(145deg,#483923,#242a32 80%)}
-.metal-card.silver-card{border-color:#536b83;background:linear-gradient(145deg,#35495d,#202a37 80%)}
+.metal-card.gold-card{border-color:#735b35;background:linear-gradient(145deg,#493a24,#242a32 85%)}
+.metal-card.silver-card{border-color:#536b83;background:linear-gradient(145deg,#35495d,#202a37 85%)}
 .metal-card:active{transform:scale(.985)}
 .metal-name{font-size:13px;font-weight:850}
-.metal-price{font-size:20px;font-weight:900;margin-top:12px;white-space:nowrap}
-.metal-unit{font-size:10px;color:#c1cbd8;margin-top:3px}
-.metal-weight{font-size:11px;color:#d4dce6;margin-top:11px}
-.metal-move{font-size:11px;font-weight:800;margin-top:7px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.gold{background:var(--gold)}.silver{background:var(--silver)}
-.performance-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.performance{
- border-radius:12px;padding:11px;background:var(--panel2);
- border:1px solid #354256;min-width:0
-}
+.metal-price{font-size:clamp(17px,4.7vw,21px);font-weight:900;margin-top:9px;white-space:nowrap}
+.metal-unit{font-size:10px;color:#c1cbd8;margin-top:2px}
+.metal-weight{font-size:11px;color:#e0e6ef;margin-top:8px}
+.metal-move{font-size:10px;font-weight:800;margin-top:6px}
+.performance-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.performance{border-radius:11px;padding:9px;background:var(--panel2);border:1px solid #354256;min-width:0}
 .performance:nth-child(1){border-top:2px solid var(--blue)}
 .performance:nth-child(2){border-top:2px solid var(--purple)}
 .performance:nth-child(3){border-top:2px solid var(--gold)}
 .performance:nth-child(4){border-top:2px solid var(--green)}
 .performance small{font-size:10px;color:var(--muted);display:block}
-.performance strong{display:block;font-size:15px;margin-top:6px;white-space:nowrap}
-.performance .percent{font-size:10px;margin-top:4px}
+.performance strong{display:block;font-size:14px;margin-top:5px;white-space:nowrap}
+.performance .percent{font-size:9px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--muted)}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--panel2);border-radius:11px;padding:10px;min-width:0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat{background:var(--panel2);border-radius:10px;padding:9px;min-width:0}
 .stat small{display:block;color:var(--muted);font-size:10px}
-.stat strong{display:block;font-size:15px;margin-top:5px;overflow-wrap:anywhere}
-.price-status{font-size:10px;color:var(--muted)}
-.info-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:9px}
-.stock-row{padding:10px 0;border-top:1px solid var(--line)}
+.stat strong{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.info-note{font-size:10px;color:var(--muted);line-height:1.45;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.gold{background:var(--gold)}.silver{background:var(--silver)}
+.stock-row{padding:9px 0;border-top:1px solid var(--line)}
 .stock-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .stock-name{font-size:12px;font-weight:800;line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .stock-value{font-size:12px;font-weight:900;white-space:nowrap;color:var(--gold)}
@@ -100,12 +81,13 @@ main{max-width:680px;margin:auto;padding:13px 13px 95px}
 .stock-detail{font-size:10px;color:var(--muted)}
 .stock-detail strong{color:var(--text);font-weight:750}
 .stock-change{font-size:10px;margin-top:5px;font-weight:750}
-.stock-actions{display:flex;gap:5px;margin-top:7px}
+.stock-actions{display:flex;gap:5px;margin-top:6px}
 .stock-actions .btn{padding:5px 8px;font-size:10px}
-input,select{
- width:100%;padding:11px;border:1px solid var(--line);
- border-radius:10px;background:var(--panel2);color:var(--text);outline:none
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;
+ background:var(--panel2);color:var(--text);outline:none
 }
+textarea{min-height:150px;resize:vertical;line-height:1.45;font-size:12px}
 label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .form-grid .full{grid-column:1/-1}
@@ -113,43 +95,36 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
 .back{margin-bottom:12px}
 .page-title{font-size:20px;font-weight:900;margin:3px 0 4px}
 .price-line{font-size:24px;font-weight:900;margin:8px 0}
-.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:12px}
-.footer{text-align:center;color:var(--muted);font-size:10px;padding:14px}
+.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:12px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:9px}
 #modal{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.modal-box{
- background:var(--panel);border:1px solid var(--line);
- border-radius:18px 18px 0 0;padding:18px;width:100%;
- max-width:600px;max-height:90vh;overflow:auto
-}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:600px;max-height:90vh;overflow:auto}
 .modal-title{font-size:17px;font-weight:900;margin-bottom:8px}
 .private.blurred{filter:blur(6px);user-select:none}
 .nav{
- position:fixed;bottom:0;left:0;right:0;z-index:15;
+ position:fixed;bottom:0;left:0;right:0;height:65px;z-index:15;
  display:grid;grid-template-columns:1fr 1fr 1fr;
- background:rgba(24,31,43,.97);backdrop-filter:blur(14px);
- border-top:1px solid var(--line);padding:8px 8px max(8px,env(safe-area-inset-bottom));
+ background:rgba(24,31,43,.98);border-top:1px solid var(--line);
+ padding:5px 8px max(5px,env(safe-area-inset-bottom))
 }
 .nav button{
  border:0;background:none;color:var(--muted);
- display:flex;flex-direction:column;align-items:center;gap:3px;
- font-size:10px;font-weight:750;padding:5px
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:3px;font-size:10px;font-weight:750;padding:3px
 }
-.nav button span{font-size:18px}
+.nav button span{font-size:19px;line-height:1}
 .nav button.active{color:var(--gold)}
-.settings-action{
- width:100%;display:flex;align-items:center;justify-content:space-between;
- text-align:left;padding:13px;background:var(--panel2);
- border:1px solid var(--line);border-radius:12px;color:var(--text);
- margin-top:8px
+@media(max-height:740px){
+ main{padding-top:8px}
+ .panel{padding:10px;margin-bottom:7px}
+ .metal-card{padding:10px}
+ .metal-price{margin-top:7px}
+ .metal-weight{margin-top:6px}
+ .performance{padding:7px}
+ .stat{padding:7px}
+ .section-title{margin-bottom:7px}
 }
-.settings-action strong{font-size:12px}
-.settings-action small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.settings-icon{font-size:20px;margin-right:10px}
-.settings-left{display:flex;align-items:center}
-@media(min-width:600px){
- #modal{align-items:center}
- .modal-box{border-radius:18px}
-}
+@media(min-width:600px){#modal{align-items:center}.modal-box{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -164,42 +139,36 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
  </div>
 </header>
 
-<main>
+<main id="mainArea" class="home-mode">
 
-<!-- STARTSEITE -->
+<!-- STARTSEITE: OHNE SCROLLEN -->
 <section id="homePage">
- <div class="row" style="margin-bottom:9px">
-  <div class="section-title">Livekurse</div>
-  <span class="price-status" id="priceStatus">Kurse werden geladen …</span>
+ <div class="row" style="margin-bottom:8px">
+  <div class="section-title">Aktuelle Livekurse</div>
+  <span class="small muted" id="priceStatus">Lade Kurse …</span>
  </div>
-
  <div class="cards" id="metalCards"></div>
 
- <div class="panel" style="margin-top:12px">
+ <div class="panel" style="margin-top:9px">
   <div class="section-title">Gewinn / Verlust – Kursentwicklung</div>
   <div class="performance-grid">
    <div class="performance">
-    <small>Heute</small>
-    <strong id="perfDay" class="neutral">–</strong>
+    <small>Heute</small><strong id="perfDay" class="neutral">–</strong>
     <div id="perfDayPct" class="percent neutral">Historie wird aufgebaut</div>
    </div>
    <div class="performance">
-    <small>Diese Woche</small>
-    <strong id="perfWeek" class="neutral">–</strong>
+    <small>Diese Woche</small><strong id="perfWeek" class="neutral">–</strong>
     <div id="perfWeekPct" class="percent neutral">Historie wird aufgebaut</div>
    </div>
    <div class="performance">
-    <small>Dieser Monat</small>
-    <strong id="perfMonth" class="neutral">–</strong>
+    <small>Dieser Monat</small><strong id="perfMonth" class="neutral">–</strong>
     <div id="perfMonthPct" class="percent neutral">Historie wird aufgebaut</div>
    </div>
    <div class="performance">
-    <small>Dieses Jahr</small>
-    <strong id="perfYear" class="neutral">–</strong>
+    <small>Dieses Jahr</small><strong id="perfYear" class="neutral">–</strong>
     <div id="perfYearPct" class="percent neutral">Historie wird aufgebaut</div>
    </div>
   </div>
-  <div class="info-note">Die Entwicklung wird anhand deines heutigen Bestands und gespeicherter Vergleichskurse berechnet. Sie ist unabhängig vom Kaufdatum.</div>
  </div>
 
  <div class="panel">
@@ -211,7 +180,7 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
    <div class="stat"><small>Gesamtgewinn / Verlust seit Kauf</small><strong class="private" id="totalProfit">0,00 €</strong></div>
   </div>
  </div>
- <div class="footer">Livekurse werden beim Öffnen der App aktualisiert.</div>
+ <div class="footer">Livekurse werden beim Öffnen aktualisiert.</div>
 </section>
 
 <!-- DETAILSEITE -->
@@ -234,57 +203,44 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
  <div class="panel" id="detailItems"></div>
 </section>
 
-<!-- EINSTELLUNGEN / VERWALTUNG -->
+<!-- VERWALTUNG -->
 <section id="settingsPage" class="hidden">
  <div class="page-title">Verwaltung</div>
- <div class="muted small" style="margin:5px 0 15px">Artikel, Datensicherung und Einstellungen</div>
+ <div class="muted small" style="margin:5px 0 14px">Artikel, Notiz-Import und Datensicherung</div>
 
  <div class="panel">
   <div class="section-title">Artikelverwaltung</div>
-  <button class="settings-action" onclick="openForm(null,'gold')">
-   <span class="settings-left"><span class="settings-icon">🟡</span><span><strong>Gold-Artikel hinzufügen</strong><small>Neue Goldposition erfassen</small></span></span>
-   <span>＋</span>
-  </button>
-  <button class="settings-action" onclick="openForm(null,'silver')">
-   <span class="settings-left"><span class="settings-icon">⚪</span><span><strong>Silber-Artikel hinzufügen</strong><small>Neue Silberposition erfassen</small></span></span>
-   <span>＋</span>
-  </button>
+  <button class="btn" style="width:100%;margin-bottom:7px" onclick="openForm(null,'gold')">＋ Gold-Artikel hinzufügen</button>
+  <button class="btn secondary" style="width:100%" onclick="openForm(null,'silver')">＋ Silber-Artikel hinzufügen</button>
  </div>
 
  <div class="panel">
-  <div class="section-title">Datensicherung</div>
-  <button class="settings-action" onclick="downloadBackup()">
-   <span class="settings-left"><span class="settings-icon">💾</span><span><strong>JSON-Backup herunterladen</strong><small>Artikel, Kurse und Kurshistorie sichern</small></span></span>
-   <span>⬇</span>
-  </button>
-  <button class="settings-action" onclick="$('backupFile').click()">
-   <span class="settings-left"><span class="settings-icon">📂</span><span><strong>Backup wiederherstellen</strong><small>Eine vorhandene JSON-Datei einspielen</small></span></span>
-   <span>⬆</span>
-  </button>
+  <div class="section-title">Import aus Apple Notizen</div>
+  <div class="info-note" style="margin-bottom:9px">Öffne deine Notiz, kopiere den gespeicherten Text und füge ihn hier ein. Anschließend kannst du den Inhalt prüfen und importieren.</div>
+  <textarea id="notesImportText" placeholder="Hier den Text aus deiner Apple-Notiz einfügen …"></textarea>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="importNotesText()">Text prüfen und importieren</button>
+  <div class="info-note" id="notesImportStatus"></div>
+ </div>
+
+ <div class="panel">
+  <div class="section-title">JSON-Datensicherung</div>
+  <button class="btn secondary" style="width:100%;margin-bottom:7px" onclick="downloadBackup()">⬇ JSON-Backup herunterladen</button>
+  <button class="btn secondary" style="width:100%" onclick="$('backupFile').click()">⬆ JSON-Backup wiederherstellen</button>
   <input type="file" id="backupFile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
-  <div class="info-note">Beim Wiederherstellen wird deine aktuelle Artikelliste durch die Daten aus dem Backup ersetzt.</div>
+  <div class="info-note">Das JSON-Backup enthält deine Artikel, gespeicherten Kurse und die Kurshistorie.</div>
  </div>
 
  <div class="panel">
   <div class="section-title">Kurse und Datenschutz</div>
-  <button class="settings-action" onclick="refreshPrices()">
-   <span class="settings-left"><span class="settings-icon">🔄</span><span><strong>Livekurse aktualisieren</strong><small>Gold und Silber neu abrufen</small></span></span>
-   <span>↻</span>
-  </button>
-  <button class="settings-action" onclick="togglePrivacy()">
-   <span class="settings-left"><span class="settings-icon">🙈</span><span><strong>Datenschutzmodus umschalten</strong><small>Vermögenswerte ein- oder ausblenden</small></span></span>
-   <span>⇄</span>
-  </button>
-  <div class="info-note">Deine Daten werden lokal im Browser gespeichert. Erstelle regelmäßig ein JSON-Backup, damit deine Daten bei einem Geräte- oder Browserwechsel erhalten bleiben.</div>
+  <button class="btn secondary" style="width:100%;margin-bottom:7px" onclick="refreshPrices()">↻ Livekurse aktualisieren</button>
+  <button class="btn secondary" style="width:100%" onclick="togglePrivacy()">🙈 Datenschutzmodus umschalten</button>
  </div>
- <div class="footer">My Precious Metals · Gold & Silber</div>
 </section>
-
 </main>
 
 <nav class="nav">
  <button id="navHome" class="active" onclick="showPage('home')"><span>⌂</span>Übersicht</button>
- <button id="navGold" onclick="openMetal('gold')"><span>🟡</span>Gold / Silber</button>
+ <button id="navGold" onclick="openMetal('gold')"><span>◈</span>Bestand</button>
  <button id="navSettings" onclick="showPage('settings')"><span>⚙</span>Verwaltung</button>
 </nav>
 
@@ -394,10 +350,7 @@ function saveDailySnapshot(){
 function periodStart(kind){
  const d=new Date();
  if(kind==="day")d.setDate(d.getDate()-1);
- if(kind==="week"){
-  const day=d.getDay()||7;
-  d.setDate(d.getDate()-day+1);
- }
+ if(kind==="week"){const day=d.getDay()||7;d.setDate(d.getDate()-day+1);}
  if(kind==="month")d.setDate(1);
  if(kind==="year")d.setMonth(0,1);
  return todayKey(d);
@@ -489,6 +442,7 @@ function showPage(page){
  $("homePage").classList.toggle("hidden",page!=="home");
  $("detailPage").classList.add("hidden");
  $("settingsPage").classList.toggle("hidden",page!=="settings");
+ $("mainArea").classList.toggle("home-mode",page==="home");
  $("navHome").classList.toggle("active",page==="home");
  $("navGold").classList.remove("active");
  $("navSettings").classList.toggle("active",page==="settings");
@@ -499,6 +453,7 @@ function openMetal(type){
  currentMetal=type;
  $("homePage").classList.add("hidden");
  $("settingsPage").classList.add("hidden");
+ $("mainArea").classList.remove("home-mode");
  $("detailPage").classList.remove("hidden");
  $("navHome").classList.remove("active");
  $("navGold").classList.add("active");
@@ -548,6 +503,7 @@ function saveItem(e){
  else items.push(record);
  saveData();closeForm();render();
 }
+
 function deleteItem(id){
  const x=items.find(a=>a.id===id);
  if(!x||!confirm(`Möchtest du „${x.name}“ wirklich löschen?`))return;
@@ -580,8 +536,73 @@ async function refreshPrices(){
  }
 }
 
+/* Import aus Apple Notizen:
+   Unterstützt JSON-Arrays/Objekte und Datensätze mit id, t, w, p, name.
+*/
+function importNotesText(){
+ const raw=$("notesImportText").value.trim();
+ const status=$("notesImportStatus");
+ if(!raw){status.textContent="Bitte zuerst den Text aus deiner Notiz einfügen.";return;}
+ let parsed;
+ try{
+  parsed=JSON.parse(raw);
+ }catch(e){
+  status.textContent="Der eingefügte Text ist kein gültiges JSON. Bitte kopiere den vollständigen Inhalt der Notiz.";
+  return;
+ }
+ let incoming=Array.isArray(parsed)?parsed:(Array.isArray(parsed.items)?parsed.items:null);
+ if(!incoming){status.textContent="Ich finde keine Artikelliste in diesem Text.";return;}
+
+ const converted=[];
+ const skipped=[];
+ incoming.forEach((x,index)=>{
+  const rawType=String(x.type??x.t??x.metal??"").toLowerCase();
+  let type="";
+  if(rawType.includes("gold")||rawType.includes("xau")||rawType==="au")type="gold";
+  if(rawType.includes("silber")||rawType.includes("silver")||rawType.includes("xag")||rawType==="ag")type="silver";
+
+  const weight=Number(x.weight??x.w??x.grams??x.g);
+  const purchasePrice=Number(x.purchase??x.p??x.price??x.kaufpreis??0);
+  const name=String(x.name??x.title??x.n??"").trim();
+
+  if(!type||!Number.isFinite(weight)||weight<=0){
+   skipped.push(index+1);return;
+  }
+  converted.push({
+   id:String(x.id||crypto.randomUUID()),
+   type,
+   name:name||METALS[type].name+" Artikel",
+   weight,
+   purity:Number(x.purity??x.fineness??999.9)||999.9,
+   qty:Number(x.qty??x.quantity??1)||1,
+   purchase:Number.isFinite(purchasePrice)?purchasePrice:0,
+   date:x.date??x.dateBought??"",
+   note:String(x.note??x.notes??"")
+  });
+ });
+
+ if(!converted.length){
+  status.textContent="Keine passenden Gold- oder Silberartikel gefunden. Prüfe bitte das Format deiner Notiz.";
+  return;
+ }
+
+ const message=`Ich habe ${converted.length} passende Artikel gefunden.\n`;
+ const skippedMessage=skipped.length?`\n${skipped.length} Einträge werden übersprungen.`:"";
+ if(!confirm(message+"Möchtest du diese Artikel zusätzlich zu deinem Bestand hinzufügen?"+skippedMessage))return;
+
+ const existingIds=new Set(items.map(x=>String(x.id)));
+ let added=0;
+ converted.forEach(x=>{
+  if(existingIds.has(String(x.id)))x.id=crypto.randomUUID();
+  items.push(x);added++;
+ });
+ saveData();render();
+ status.textContent=added+" Artikel erfolgreich importiert.";
+}
+
+/* JSON-Backup */
 function downloadBackup(){
- const backup={app:"My Precious Metals",version:2,created:new Date().toISOString(),items,prices,history};
+ const backup={app:"My Precious Metals",version:3,created:new Date().toISOString(),items,prices,history};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="My-Precious-Metals-Backup-"+todayKey()+".json";
@@ -616,6 +637,7 @@ function restoreBackup(event){
  };
  reader.readAsText(file);
 }
+
 function togglePrivacy(){
  privacy=!privacy;
  $("privacyBtn").textContent=privacy?"🙈 Privat":"👁 Anzeigen";
