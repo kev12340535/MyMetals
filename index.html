@@ -262,7 +262,7 @@ nav button b{
  margin-bottom:2px;
 }
 
-/* Kompakte Bestandszeilen */
+/* BESTAND */
 
 .item{
  background:#202c3d;
@@ -415,13 +415,11 @@ body.private-hidden .private{
 
 <main>
 
-<!-- STARTSEITE -->
+<!-- ÜBERSICHT -->
 
 <section id="home" class="page active">
 
  <h1>Übersicht</h1>
-
- <!-- 1. AKTUELLE KURSE -->
 
  <div class="panel">
 
@@ -431,13 +429,13 @@ body.private-hidden .private{
 
    <div class="price-card gold">
     <div class="price-name">Gold · EUR / Gramm</div>
-    <div class="price-value private" id="goldPrice">–</div>
+    <div class="price-value" id="goldPrice">–</div>
     <div class="price-sub" id="goldMove">Tagesbewegung: –</div>
    </div>
 
    <div class="price-card silver">
     <div class="price-name">Silber · EUR / Gramm</div>
-    <div class="price-value private" id="silverPrice">–</div>
+    <div class="price-value" id="silverPrice">–</div>
     <div class="price-sub" id="silverMove">Tagesbewegung: –</div>
    </div>
 
@@ -447,37 +445,33 @@ body.private-hidden .private{
    Noch keine Aktualisierung
   </div>
 
-  <!-- 2. WERTENTWICKLUNG DIREKT UNTER DEN KURSEN -->
-
   <h2 style="margin-top:17px">Wertentwicklung</h2>
 
   <div class="periods">
 
    <div class="period">
     <span>Heute</span>
-    <strong class="private" id="perfDay">–</strong>
+    <strong id="perfDay">–</strong>
    </div>
 
    <div class="period">
     <span>Woche</span>
-    <strong class="private" id="perfWeek">–</strong>
+    <strong id="perfWeek">–</strong>
    </div>
 
    <div class="period">
     <span>Monat</span>
-    <strong class="private" id="perfMonth">–</strong>
+    <strong id="perfMonth">–</strong>
    </div>
 
    <div class="period">
     <span>Jahr</span>
-    <strong class="private" id="perfYear">–</strong>
+    <strong id="perfYear">–</strong>
    </div>
 
   </div>
 
  </div>
-
- <!-- 3. GOLD- UND SILBERBESTAND DARUNTER -->
 
  <div class="panel">
 
@@ -554,6 +548,20 @@ body.private-hidden .private{
  </div>
 
  <div class="panel">
+  <h2>🧾 Einkaufsrechnungen</h2>
+
+  <p class="muted">
+   Alle hinterlegten Rechnungsbilder werden gesammelt. Jede Rechnung kommt auf eine eigene Seite. Anschließend kannst du sie als PDF sichern oder ausdrucken.
+  </p>
+
+  <button class="primary" style="width:100%" onclick="exportAllInvoices()">
+   🧾 Alle Rechnungen als PDF / Drucken
+  </button>
+
+  <div id="invoiceExportStatus" class="muted" style="margin-top:9px"></div>
+ </div>
+
+ <div class="panel">
   <h2>JSON-Sicherung</h2>
 
   <button class="primary" style="width:100%" onclick="downloadBackup()">
@@ -585,8 +593,6 @@ body.private-hidden .private{
 </section>
 
 </main>
-
-<!-- UNTERE NAVIGATION -->
 
 <nav>
  <button class="active" onclick="showPage('home',this)">
@@ -941,7 +947,7 @@ function renderPerformance(){
 
   if(!base){
    el.textContent="–";
-   el.className="private";
+   el.className="";
    continue;
   }
 
@@ -959,7 +965,7 @@ function renderPerformance(){
   const diff=current-oldValue;
 
   el.textContent=(diff>=0?"+":"")+money(diff);
-  el.className="private "+(diff>=0?"positive":"negative");
+  el.className=diff>=0?"positive":"negative";
  }
 }
 
@@ -1000,9 +1006,6 @@ async function refreshPrices(){
   if(!goldUSD||!silverUSD||!eurPerUSD){
    throw Error("Unvollständige Kursdaten");
   }
-
-  // API liefert USD pro Feinunze.
-  // Umrechnung in EUR pro Gramm.
 
   prices.gold=goldUSD*eurPerUSD/OUNCE_GRAMS;
   prices.silver=silverUSD*eurPerUSD/OUNCE_GRAMS;
@@ -1384,6 +1387,173 @@ function viewInvoice(id){
  win.document.close();
 }
 
+/* ALLE EINKAUFSRECHNUNGEN ALS PDF / DRUCKEN */
+
+function exportAllInvoices(){
+
+ const status=document.getElementById("invoiceExportStatus");
+
+ const invoices=items.filter(i=>
+  typeof i.invoice==="string"&&i.invoice.startsWith("data:image/")
+ );
+
+ if(!invoices.length){
+  status.textContent="Es sind noch keine Rechnungsbilder hinterlegt.";
+  alert("Keine Einkaufsrechnungen vorhanden.");
+  return;
+ }
+
+ // Fenster direkt beim Klick öffnen, damit iOS den Vorgang nicht blockiert.
+ const win=window.open("","_blank");
+
+ if(!win){
+  alert("Bitte Pop-ups für diese App erlauben und erneut versuchen.");
+  return;
+ }
+
+ const pages=invoices.map((i,index)=>{
+
+  const name=escapeHTML(i.name||i.title||"Edelmetall");
+  const metal=itemMetal(i)==="gold"?"Gold":"Silber";
+  const weight=grams(itemWeight(i));
+  const date=escapeHTML(i.date||i.purchaseDate||"Kein Kaufdatum hinterlegt");
+  const image=i.invoice;
+
+  return `
+   <section class="invoice-page">
+    <div class="invoice-heading">
+     <h2>${name}</h2>
+     <p>${metal} · ${weight} · Kaufdatum: ${date}</p>
+     <p>Rechnung ${index+1} von ${invoices.length}</p>
+    </div>
+    <img src="${image}" alt="Einkaufsrechnung ${index+1}">
+   </section>
+  `;
+ }).join("");
+
+ win.document.open();
+ win.document.write(`
+ <!DOCTYPE html>
+ <html lang="de">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alle Einkaufsrechnungen</title>
+  <style>
+   *{box-sizing:border-box}
+   body{
+    margin:0;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    color:#111;
+    background:#eee;
+   }
+   .toolbar{
+    position:sticky;
+    top:0;
+    z-index:2;
+    padding:12px;
+    margin:-20px -20px 20px;
+    background:#202c3d;
+    color:white;
+    text-align:center;
+   }
+   .toolbar button{
+    padding:12px 20px;
+    border:0;
+    border-radius:9px;
+    background:#e7b94f;
+    color:#18202b;
+    font-weight:bold;
+    font-size:16px;
+   }
+   .invoice-page{
+    width:100%;
+    min-height:250mm;
+    padding:10mm;
+    margin:0 auto 20px;
+    background:white;
+    page-break-after:always;
+    break-after:page;
+    overflow:hidden;
+   }
+   .invoice-page:last-child{
+    page-break-after:auto;
+    break-after:auto;
+   }
+   .invoice-heading{
+    border-bottom:1px solid #ddd;
+    margin-bottom:12mm;
+    padding-bottom:5mm;
+   }
+   .invoice-heading h2{
+    margin:0 0 5px;
+    font-size:18px;
+   }
+   .invoice-heading p{
+    margin:4px 0;
+    font-size:11px;
+    color:#555;
+   }
+   .invoice-page img{
+    display:block;
+    max-width:100%;
+    max-height:210mm;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    margin:0 auto;
+   }
+   @page{
+    size:A4 portrait;
+    margin:0;
+   }
+   @media print{
+    body{padding:0;background:white}
+    .toolbar{display:none}
+    .invoice-page{
+     width:210mm;
+     height:297mm;
+     min-height:0;
+     margin:0;
+     padding:10mm;
+     overflow:hidden;
+    }
+    .invoice-page img{
+     max-height:210mm;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <div class="toolbar">
+   <p>${invoices.length} Einkaufsrechnung(en) zusammengestellt</p>
+   <button onclick="window.print()">PDF erstellen / Drucken</button>
+   <p style="font-size:12px">Über die Druckoption kannst du die Rechnungen sichern oder ausdrucken.</p>
+  </div>
+  ${pages}
+  <script>
+   window.addEventListener("load",()=>{
+    const imgs=Array.from(document.images);
+    Promise.all(imgs.map(img=>{
+     if(img.complete)return Promise.resolve();
+     return new Promise(resolve=>{
+      img.onload=resolve;
+      img.onerror=resolve;
+     });
+    })).then(()=>{
+     document.body.dataset.ready="true";
+    });
+   });
+  <\/script>
+ </body>
+ </html>
+ `);
+ win.document.close();
+
+ status.textContent=invoices.length+" Rechnung(en) zusammengestellt. Im neuen Fenster auf „PDF erstellen / Drucken“ tippen.";
+}
+
 /* SPEICHERN UND AKTUALISIEREN */
 
 function persist(){
@@ -1418,7 +1588,7 @@ function downloadBackup(){
  a.download="My-Precious-Metals-Sicherung.json";
  a.click();
 
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function restoreBackup(){
