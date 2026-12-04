@@ -9,395 +9,195 @@
 
 <style>
 :root{
- --bg:#10151d;
- --panel:#1a2433;
- --card:#253246;
- --line:#35445a;
- --text:#f4f6fa;
- --muted:#9eabbc;
- --gold:#e7b94f;
- --silver:#c4d0df;
- --green:#35d49a;
- --red:#ff7272;
+ --bg:#10151d;--panel:#1a2433;--card:#253246;
+ --line:#35445a;--text:#f4f6fa;--muted:#9eabbc;
+ --gold:#e7b94f;--silver:#c4d0df;
+ --green:#35d49a;--red:#ff7272;
 }
-
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
+ margin:0;background:var(--bg);color:var(--text);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-
 button,input,select,textarea{font:inherit}
-
 button{
- cursor:pointer;
- border:0;
- border-radius:11px;
- padding:10px 13px;
- background:#34445c;
- color:white;
- font-weight:650;
+ cursor:pointer;border:0;border-radius:11px;padding:10px 13px;
+ background:#34445c;color:white;font-weight:650;
 }
-
-button.primary{
- background:linear-gradient(135deg,#d9a83d,#f0cb70);
- color:#18202b;
-}
-
+button.primary{background:linear-gradient(135deg,#d9a83d,#f0cb70);color:#18202b}
 button.danger{background:#713d48}
 button.small{padding:7px 9px;font-size:12px}
-
 input,select,textarea{
- width:100%;
- background:#111a27;
- color:white;
- border:1px solid var(--line);
- border-radius:10px;
- padding:11px;
- outline:none;
+ width:100%;background:#111a27;color:white;
+ border:1px solid var(--line);border-radius:10px;
+ padding:11px;outline:none;
 }
-
-textarea{
- min-height:150px;
- resize:vertical;
-}
-
-label{
- display:block;
- color:var(--muted);
- font-size:13px;
- margin:12px 0 6px;
-}
-
+textarea{min-height:150px;resize:vertical}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
 header{
- height:60px;
- padding:0 15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#151e2b;
+ height:60px;padding:0 15px;display:flex;align-items:center;
+ justify-content:space-between;background:#151e2b;
  border-bottom:1px solid var(--line);
 }
-
 header strong{font-size:16px}
-
-.header-right{
- display:flex;
- align-items:center;
- gap:10px;
-}
-
-#status{
- font-size:10px;
- color:var(--muted);
-}
-
-#eyeButton{
- font-size:19px;
- padding:7px 10px;
- background:#29384d;
-}
-
+.header-right{display:flex;align-items:center;gap:10px}
+#status{font-size:10px;color:var(--muted)}
+#eyeButton{font-size:19px;padding:7px 10px;background:#29384d}
 main{
- position:absolute;
- top:60px;
- bottom:67px;
- left:0;
- right:0;
- overflow-y:auto;
- padding:13px;
+ position:absolute;top:60px;bottom:67px;left:0;right:0;
+ overflow-y:auto;padding:13px;
 }
-
-.page{
- display:none;
- max-width:850px;
- margin:auto;
-}
-
+.page{display:none;max-width:850px;margin:auto}
 .page.active{display:block}
-
-#home.active{
- height:100%;
- overflow:hidden;
-}
-
-h1{
- font-size:24px;
- margin:7px 0 15px;
-}
-
-h2{
- font-size:17px;
- margin:0 0 12px;
-}
-
+#home.active{height:100%;overflow:hidden}
+h1{font-size:24px;margin:7px 0 15px}
+h2{font-size:17px;margin:0 0 12px}
 .panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:19px;
- padding:15px;
- margin-bottom:12px;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:19px;padding:15px;margin-bottom:12px;
 }
-
-.price-grid,.stats-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.price-card{
- border-radius:16px;
- padding:13px;
- background:var(--card);
- min-width:0;
-}
-
-.price-card.gold{
- border:1px solid #80652e;
- background:linear-gradient(145deg,#493a20,#293244);
-}
-
-.price-card.silver{
- border:1px solid #627186;
- background:linear-gradient(145deg,#344256,#253246);
-}
-
-.price-name{
- font-size:13px;
- color:var(--muted);
-}
-
-.price-value{
- font-size:23px;
- font-weight:800;
- margin:7px 0 3px;
- white-space:nowrap;
-}
-
-.price-sub{
- font-size:11px;
- color:var(--muted);
-}
-
-.stat{
- background:var(--card);
- border-radius:14px;
- padding:12px;
- min-width:0;
-}
-
-.stat span{
- font-size:11px;
- color:var(--muted);
- display:block;
-}
-
-.stat strong{
- display:block;
- font-size:17px;
- margin-top:6px;
- overflow-wrap:anywhere;
-}
-
+.price-grid,.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price-card{border-radius:16px;padding:13px;background:var(--card);min-width:0}
+.price-card.gold{border:1px solid #80652e;background:linear-gradient(145deg,#493a20,#293244)}
+.price-card.silver{border:1px solid #627186;background:linear-gradient(145deg,#344256,#253246)}
+.price-name{font-size:13px;color:var(--muted)}
+.price-value{font-size:23px;font-weight:800;margin:7px 0 3px;white-space:nowrap}
+.price-sub{font-size:11px;color:var(--muted)}
+.stat{background:var(--card);border-radius:14px;padding:12px;min-width:0}
+.stat span{font-size:11px;color:var(--muted);display:block}
+.stat strong{display:block;font-size:17px;margin-top:6px;overflow-wrap:anywhere}
 .positive{color:var(--green)!important}
 .negative{color:var(--red)!important}
-
-.periods{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:6px;
- margin-top:10px;
-}
-
-.period{
- background:#111a27;
- border:1px solid var(--line);
- border-radius:10px;
- padding:8px 3px;
- text-align:center;
- min-width:0;
-}
-
-.period span{
- display:block;
- color:var(--muted);
- font-size:10px;
-}
-
-.period strong{
- display:block;
- font-size:12px;
- margin-top:4px;
- overflow-wrap:anywhere;
-}
-
+.periods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.period{background:#111a27;border:1px solid var(--line);border-radius:10px;padding:8px 3px;text-align:center;min-width:0}
+.period span{display:block;color:var(--muted);font-size:10px}
+.period strong{display:block;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
 nav{
- position:absolute;
- bottom:0;
- left:0;
- right:0;
- height:67px;
- background:#151e2b;
- border-top:1px solid var(--line);
- display:grid;
- grid-template-columns:repeat(3,1fr);
+ position:absolute;bottom:0;left:0;right:0;height:67px;
+ background:#151e2b;border-top:1px solid var(--line);
+ display:grid;grid-template-columns:repeat(3,1fr);
  padding-bottom:env(safe-area-inset-bottom);
 }
-
-nav button{
- background:transparent;
- border-radius:0;
- color:var(--muted);
- font-size:12px;
- padding:8px;
-}
-
+nav button{background:transparent;border-radius:0;color:var(--muted);font-size:12px;padding:8px}
 nav button.active{color:var(--gold)}
-nav button b{
- display:block;
- font-size:19px;
- margin-bottom:2px;
-}
-
-/* BESTAND */
-
+nav button b{display:block;font-size:19px;margin-bottom:2px}
 .item{
- background:#202c3d;
- border:1px solid #34445a;
- border-radius:11px;
- padding:9px 11px;
- margin-bottom:7px;
+ background:#202c3d;border:1px solid #34445a;
+ border-radius:11px;padding:9px 11px;margin-bottom:7px;
 }
-
-.item-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
-}
-
-.item-name{
- font-weight:750;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
-.tag{
- font-size:10px;
- border-radius:15px;
- padding:3px 7px;
- background:#182333;
- color:var(--muted);
- white-space:nowrap;
-}
-
-.item-details{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:5px;
- margin:8px 0;
-}
-
-.item-details div{
- font-size:10px;
- color:var(--muted);
- min-width:0;
-}
-
-.item-details strong{
- display:block;
- color:var(--text);
- font-size:12px;
- margin-top:3px;
- overflow-wrap:anywhere;
-}
-
-.item-actions{
- display:flex;
- gap:6px;
- align-items:center;
- flex-wrap:wrap;
-}
-
-.item-actions button{
- padding:6px 9px;
- font-size:11px;
-}
-
-.invoice-status{
- font-size:10px;
- color:var(--muted);
- margin-left:auto;
-}
-
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}
+.tag{font-size:10px;border-radius:15px;padding:3px 7px;background:#182333;color:var(--muted);white-space:nowrap}
+.item-details{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.item-details div{font-size:10px;color:var(--muted);min-width:0}
+.item-details strong{display:block;color:var(--text);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item-actions button{padding:6px 9px;font-size:11px}
+.invoice-status{font-size:10px;color:var(--muted);margin-left:auto}
 .invoice-preview{
- max-width:100%;
- max-height:230px;
- display:block;
- margin:10px auto;
- border-radius:10px;
- border:1px solid var(--line);
+ max-width:100%;max-height:230px;display:block;
+ margin:10px auto;border-radius:10px;border:1px solid var(--line);
 }
-
-.row{
- display:flex;
- gap:9px;
- align-items:center;
-}
-
+.row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1}
-
-.muted{
- color:var(--muted);
- font-size:12px;
- line-height:1.45;
-}
-
-.empty{
- text-align:center;
- color:var(--muted);
- padding:28px 10px;
-}
-
+.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
 .hidden{display:none!important}
-
 .private{transition:filter .15s}
+body.private-hidden .private{filter:blur(8px);user-select:none}
 
-body.private-hidden .private{
- filter:blur(8px);
- user-select:none;
+/* RECHNUNGSANSICHT IN DER APP */
+#invoicePrintOverlay{
+ position:fixed;inset:0;z-index:20;
+ display:none;background:#10151d;
+ overflow-y:auto;
+ padding:0;
 }
+#invoicePrintOverlay.active{display:block}
+.invoice-toolbar{
+ position:sticky;top:0;z-index:3;
+ background:#151e2b;border-bottom:1px solid var(--line);
+ padding:12px 14px;
+ padding-top:max(12px,env(safe-area-inset-top));
+}
+.invoice-toolbar h2{margin:0 0 5px}
+.invoice-toolbar p{margin:0 0 10px}
+.invoice-toolbar-buttons{display:flex;gap:8px}
+.invoice-toolbar-buttons button{flex:1;min-width:0}
+.invoice-print-pages{padding:12px}
+.invoice-page{
+ background:white;color:#111;
+ border-radius:8px;
+ padding:18px;margin:0 auto 15px;
+ max-width:800px;
+ min-height:300px;
+}
+.invoice-heading{
+ border-bottom:1px solid #ddd;
+ margin-bottom:15px;padding-bottom:10px;
+}
+.invoice-heading h2{color:#111;margin:0 0 5px;font-size:18px}
+.invoice-heading p{color:#555;margin:4px 0;font-size:12px}
+.invoice-page img{
+ display:block;max-width:100%;max-height:850px;
+ width:auto;height:auto;object-fit:contain;
+ margin:0 auto;
+}
+.invoice-no-image{color:#555;text-align:center;padding:30px}
 
+/* DRUCKLAYOUT */
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{
+  background:white!important;color:#111!important;
+  margin:0!important;padding:0!important;
+  height:auto!important;overflow:visible!important;
+ }
+ body>*{display:none!important}
+ #invoicePrintOverlay{
+  display:block!important;position:static!important;
+  overflow:visible!important;background:white!important;
+  padding:0!important;margin:0!important;
+ }
+ .invoice-toolbar{display:none!important}
+ .invoice-print-pages{padding:0!important;margin:0!important}
+ .invoice-page{
+  display:block!important;
+  width:210mm!important;height:297mm!important;
+  max-width:none!important;min-height:0!important;
+  margin:0!important;padding:10mm!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  page-break-after:always!important;
+  break-after:page!important;
+ }
+ .invoice-page:last-child{
+  page-break-after:auto!important;
+  break-after:auto!important;
+ }
+ .invoice-heading{margin-bottom:8mm!important}
+ .invoice-page img{
+  max-width:100%!important;
+  max-height:235mm!important;
+  width:auto!important;height:auto!important;
+  object-fit:contain!important;
+ }
+}
 @media(max-width:380px){
  .item-details{grid-template-columns:repeat(2,1fr)}
  .item-details div{font-size:10px}
  .item-details strong{font-size:12px}
  #status{display:none}
  .period strong{font-size:10px}
+ .invoice-toolbar-buttons button{font-size:12px;padding:10px 6px}
 }
-
 @media(max-height:720px){
- #home .panel{
-  padding:10px;
-  margin-bottom:8px;
- }
- #home h1{
-  margin:2px 0 9px;
-  font-size:21px;
- }
+ #home .panel{padding:10px;margin-bottom:8px}
+ #home h1{margin:2px 0 9px;font-size:21px}
  #home .price-card{padding:9px}
- #home .price-value{
-  font-size:20px;
-  margin:5px 0;
- }
+ #home .price-value{font-size:20px;margin:5px 0}
  #home .stat{padding:8px}
- #home .stat strong{
-  font-size:15px;
-  margin-top:4px;
- }
+ #home .stat strong{font-size:15px;margin-top:4px}
  #home .period{padding:6px 2px}
 }
 </style>
@@ -414,278 +214,143 @@ body.private-hidden .private{
 </header>
 
 <main>
-
-<!-- ÜBERSICHT -->
-
 <section id="home" class="page active">
-
  <h1>Übersicht</h1>
-
  <div class="panel">
-
   <h2>Aktuelle Edelmetallkurse</h2>
-
   <div class="price-grid">
-
    <div class="price-card gold">
     <div class="price-name">Gold · EUR / Gramm</div>
     <div class="price-value" id="goldPrice">–</div>
     <div class="price-sub" id="goldMove">Tagesbewegung: –</div>
    </div>
-
    <div class="price-card silver">
     <div class="price-name">Silber · EUR / Gramm</div>
     <div class="price-value" id="silverPrice">–</div>
     <div class="price-sub" id="silverMove">Tagesbewegung: –</div>
    </div>
-
   </div>
-
-  <div class="muted" style="margin-top:9px" id="updated">
-   Noch keine Aktualisierung
-  </div>
-
+  <div class="muted" style="margin-top:9px" id="updated">Noch keine Aktualisierung</div>
   <h2 style="margin-top:17px">Wertentwicklung</h2>
-
   <div class="periods">
-
-   <div class="period">
-    <span>Heute</span>
-    <strong id="perfDay">–</strong>
-   </div>
-
-   <div class="period">
-    <span>Woche</span>
-    <strong id="perfWeek">–</strong>
-   </div>
-
-   <div class="period">
-    <span>Monat</span>
-    <strong id="perfMonth">–</strong>
-   </div>
-
-   <div class="period">
-    <span>Jahr</span>
-    <strong id="perfYear">–</strong>
-   </div>
-
+   <div class="period"><span>Heute</span><strong id="perfDay">–</strong></div>
+   <div class="period"><span>Woche</span><strong id="perfWeek">–</strong></div>
+   <div class="period"><span>Monat</span><strong id="perfMonth">–</strong></div>
+   <div class="period"><span>Jahr</span><strong id="perfYear">–</strong></div>
   </div>
-
  </div>
-
  <div class="panel">
-
   <h2>Mein Gold- und Silberbestand</h2>
-
   <div class="stats-grid">
-
-   <div class="stat">
-    <span>Gesamtgewicht</span>
-    <strong class="private" id="totalWeight">0 g</strong>
-   </div>
-
-   <div class="stat">
-    <span>Aktueller Gesamtwert</span>
-    <strong class="private" id="totalValue">0 €</strong>
-   </div>
-
-   <div class="stat">
-    <span>Investiert</span>
-    <strong class="private" id="totalInvested">0 €</strong>
-   </div>
-
-   <div class="stat">
-    <span>Gewinn / Verlust seit Kauf</span>
-    <strong class="private" id="totalProfit">0 €</strong>
-   </div>
-
+   <div class="stat"><span>Gesamtgewicht</span><strong class="private" id="totalWeight">0 g</strong></div>
+   <div class="stat"><span>Aktueller Gesamtwert</span><strong class="private" id="totalValue">0 €</strong></div>
+   <div class="stat"><span>Investiert</span><strong class="private" id="totalInvested">0 €</strong></div>
+   <div class="stat"><span>Gewinn / Verlust seit Kauf</span><strong class="private" id="totalProfit">0 €</strong></div>
   </div>
-
  </div>
-
 </section>
 
-<!-- BESTAND -->
-
 <section id="stock" class="page">
-
  <h1>Mein Bestand</h1>
-
  <div class="row" style="margin-bottom:11px">
   <button class="primary" onclick="openForm()">＋ Artikel</button>
-
   <select id="filter" onchange="renderStock()" style="max-width:140px">
    <option value="all">Alle Metalle</option>
    <option value="gold">Gold</option>
    <option value="silver">Silber</option>
   </select>
  </div>
-
  <div id="items"></div>
-
 </section>
-
-<!-- VERWALTUNG -->
 
 <section id="manage" class="page">
-
  <h1>Verwaltung</h1>
-
  <div class="panel">
   <h2>Apple-Notizen importieren</h2>
-
-  <p class="muted">
-   Kopiere deine gespeicherte Sicherung aus Apple Notizen hier hinein.
-  </p>
-
+  <p class="muted">Kopiere deine gespeicherte Sicherung aus Apple Notizen hier hinein.</p>
   <textarea id="notesText" placeholder="Sicherungstext hier einfügen …"></textarea>
-
-  <button class="primary" style="width:100%;margin-top:9px" onclick="importNotes()">
-   Text importieren
-  </button>
-
+  <button class="primary" style="width:100%;margin-top:9px" onclick="importNotes()">Text importieren</button>
   <div id="importStatus" class="muted" style="margin-top:9px"></div>
  </div>
-
  <div class="panel">
   <h2>🧾 Einkaufsrechnungen</h2>
-
-  <p class="muted">
-   Alle hinterlegten Rechnungsbilder werden gesammelt. Jede Rechnung kommt auf eine eigene Seite. Anschließend kannst du sie als PDF sichern oder ausdrucken.
-  </p>
-
-  <button class="primary" style="width:100%" onclick="exportAllInvoices()">
-   🧾 Alle Rechnungen als PDF / Drucken
-  </button>
-
+  <p class="muted">Alle hinterlegten Rechnungsbilder werden gesammelt. Jede Rechnung kommt auf eine eigene A4-Seite.</p>
+  <button class="primary" style="width:100%" onclick="exportAllInvoices()">🧾 Alle Rechnungen anzeigen / Drucken</button>
   <div id="invoiceExportStatus" class="muted" style="margin-top:9px"></div>
  </div>
-
  <div class="panel">
   <h2>JSON-Sicherung</h2>
-
-  <button class="primary" style="width:100%" onclick="downloadBackup()">
-   JSON-Sicherung herunterladen
-  </button>
-
+  <button class="primary" style="width:100%" onclick="downloadBackup()">JSON-Sicherung herunterladen</button>
   <label>JSON-Datei wiederherstellen</label>
   <input type="file" id="backupFile" accept=".json,application/json">
-
-  <button style="width:100%;margin-top:9px" onclick="restoreBackup()">
-   Sicherung wiederherstellen
-  </button>
+  <button style="width:100%;margin-top:9px" onclick="restoreBackup()">Sicherung wiederherstellen</button>
  </div>
-
  <div class="panel">
   <h2>Kurse aktualisieren</h2>
-  <button style="width:100%" onclick="refreshPrices()">
-   Kurse jetzt aktualisieren
-  </button>
+  <button style="width:100%" onclick="refreshPrices()">Kurse jetzt aktualisieren</button>
  </div>
-
  <div class="panel">
   <h2>Datenverwaltung</h2>
-  <button class="danger" style="width:100%" onclick="clearAll()">
-   Alle Daten löschen
-  </button>
+  <button class="danger" style="width:100%" onclick="clearAll()">Alle Daten löschen</button>
  </div>
-
 </section>
-
 </main>
 
 <nav>
- <button class="active" onclick="showPage('home',this)">
-  <b>⌂</b>Übersicht
- </button>
-
- <button onclick="showPage('stock',this)">
-  <b>◈</b>Bestand
- </button>
-
- <button onclick="showPage('manage',this)">
-  <b>⚙</b>Verwaltung
- </button>
+ <button class="active" onclick="showPage('home',this)"><b>⌂</b>Übersicht</button>
+ <button onclick="showPage('stock',this)"><b>◈</b>Bestand</button>
+ <button onclick="showPage('manage',this)"><b>⚙</b>Verwaltung</button>
 </nav>
 
 <!-- ARTIKEL-FORMULAR -->
-
-<div id="formOverlay" class="hidden"
- style="position:fixed;inset:0;background:#000b;z-index:5;overflow:auto;padding:18px">
-
+<div id="formOverlay" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:5;overflow:auto;padding:18px">
  <div class="panel" style="max-width:520px;margin:20px auto">
-
   <h2 id="formTitle">Artikel hinzufügen</h2>
-
   <input type="hidden" id="editId">
-
   <label>Metall</label>
-  <select id="fType">
-   <option value="gold">Gold</option>
-   <option value="silver">Silber</option>
-  </select>
-
+  <select id="fType"><option value="gold">Gold</option><option value="silver">Silber</option></select>
   <label>Bezeichnung</label>
   <input id="fName" placeholder="z. B. Goldmünze, Silberbarren">
-
   <div class="row">
-   <div>
-    <label>Gewicht in Gramm</label>
-    <input id="fWeight" type="number" step="0.001" min="0">
-   </div>
-
-   <div>
-    <label>Stückzahl</label>
-    <input id="fQty" type="number" min="1" step="1" value="1">
-   </div>
+   <div><label>Gewicht in Gramm</label><input id="fWeight" type="number" step="0.001" min="0"></div>
+   <div><label>Stückzahl</label><input id="fQty" type="number" min="1" step="1" value="1"></div>
   </div>
-
   <label>Feingehalt (‰)</label>
   <input id="fPurity" type="number" min="1" max="1000" step="0.1" value="999.9">
-
   <label>Gesamter Einkaufspreis (€)</label>
   <input id="fPurchase" type="number" min="0" step="0.01">
-
   <label>Kaufdatum</label>
   <input id="fDate" type="date">
-
   <label>Notiz</label>
   <textarea id="fNote" style="min-height:65px"></textarea>
 
   <div class="panel" style="margin-top:13px;padding:12px">
-
    <h2>🧾 Einkaufsrechnung hinterlegen</h2>
-
-   <p class="muted">
-    Fotografiere deine Rechnung oder wähle ein Bild aus deiner Galerie aus.
-   </p>
-
-   <input
-    type="file"
-    id="fInvoice"
-    accept="image/*"
-    capture="environment"
-    onchange="previewInvoice(this)"
-   >
-
+   <p class="muted">Wähle ein Rechnungsfoto aus deiner Galerie oder fotografiere die Rechnung direkt.</p>
+   <label for="fInvoice">Rechnungsfoto auswählen</label>
+   <input type="file" id="fInvoice" accept="image/*" onchange="previewInvoice(this)">
    <div id="invoicePreviewArea"></div>
-
-   <button
-    class="small danger hidden"
-    id="removeInvoice"
-    onclick="removeInvoice()"
-   >
-    Rechnungsbild entfernen
-   </button>
-
+   <button class="small danger hidden" id="removeInvoice" onclick="removeInvoice()">Rechnungsbild entfernen</button>
   </div>
 
   <div class="row" style="margin-top:12px">
    <button class="primary" onclick="saveItem()">Speichern</button>
    <button onclick="closeForm()">Abbrechen</button>
   </div>
-
  </div>
+</div>
+
+<!-- RECHNUNGEN: DRUCKANSICHT DIREKT IN DER APP -->
+<div id="invoicePrintOverlay">
+ <div class="invoice-toolbar">
+  <h2>🧾 Deine Einkaufsrechnungen</h2>
+  <p class="muted" id="invoicePrintCount">Rechnungen werden angezeigt.</p>
+  <div class="invoice-toolbar-buttons">
+   <button onclick="closeInvoicePrint()">← Zurück zur Verwaltung</button>
+   <button class="primary" onclick="printAllInvoices()">PDF erstellen / Drucken</button>
+  </div>
+ </div>
+ <div id="invoicePrintPages" class="invoice-print-pages"></div>
 </div>
 
 <script>
@@ -694,7 +359,6 @@ body.private-hidden .private{
 const STORAGE_KEY="precious_metals_portfolio_v5";
 const PRICE_KEY="precious_metals_prices_v5";
 const HISTORY_KEY="precious_metals_history_v1";
-
 const OUNCE_GRAMS=31.1034768;
 
 let items=loadJSON(STORAGE_KEY,[]);
@@ -704,16 +368,12 @@ let invoiceData=null;
 let privacyHidden=false;
 
 /* DATENSPEICHERUNG */
-
 function loadJSON(key,fallback){
  try{
   const v=localStorage.getItem(key);
   return v?JSON.parse(v):fallback;
- }catch(e){
-  return fallback;
- }
+ }catch(e){return fallback}
 }
-
 function saveAll(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
  localStorage.setItem(PRICE_KEY,JSON.stringify(prices));
@@ -721,704 +381,319 @@ function saveAll(){
 }
 
 /* ZAHLEN UND FORMAT */
-
 function num(v){
  if(typeof v==="number")return Number.isFinite(v)?v:0;
  if(v===null||v===undefined||v==="")return 0;
-
  let s=String(v).trim().replace(/\s/g,"").replace(/[€g]/gi,"");
-
  if(s.includes(",")&&s.includes(".")){
-  if(s.lastIndexOf(",")>s.lastIndexOf(".")){
-   s=s.replace(/\./g,"").replace(",",".");
-  }else{
-   s=s.replace(/,/g,"");
-  }
- }else if(s.includes(",")){
-  s=s.replace(",",".");
- }
-
+  if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+  else s=s.replace(/,/g,"");
+ }else if(s.includes(",")){s=s.replace(",",".")}
  const n=Number(s);
  return Number.isFinite(n)?n:0;
 }
-
 function money(v){
- return new Intl.NumberFormat("de-DE",{
-  style:"currency",
-  currency:"EUR"
- }).format(Number(v)||0);
+ return new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(Number(v)||0);
 }
-
 function grams(v){
- return new Intl.NumberFormat("de-DE",{
-  maximumFractionDigits:3
- }).format(Number(v)||0)+" g";
+ return new Intl.NumberFormat("de-DE",{maximumFractionDigits:3}).format(Number(v)||0)+" g";
 }
-
-function today(){
- return new Date().toISOString().slice(0,10);
-}
+function today(){return new Date().toISOString().slice(0,10)}
 
 /* ARTIKELDATEN */
-
 function itemMetal(i){
  const t=String(i.t??i.type??i.metal??"").toLowerCase();
-
- return t.includes("silber")||
-        t.includes("silver")||
-        t==="ag"?"silver":"gold";
+ return t.includes("silber")||t.includes("silver")||t==="ag"?"silver":"gold";
 }
-
 function itemWeight(i){
- return num(i.w??i.weight??i.grams??0)*
-        Math.max(1,num(i.qty??i.quantity??1));
+ return num(i.w??i.weight??i.grams??0)*Math.max(1,num(i.qty??i.quantity??1));
 }
-
 function itemPurchase(i){
  return num(i.p??i.purchase??i.purchasePrice??i.price??0);
 }
-
 function itemValue(i){
  const purity=num(i.purity??i.fineness??999.9)/1000;
-
- return itemWeight(i)*
-        purity*
-        num(prices[itemMetal(i)]);
+ return itemWeight(i)*purity*num(prices[itemMetal(i)]);
 }
-
 function totals(){
  const weight=items.reduce((s,i)=>s+itemWeight(i),0);
  const value=items.reduce((s,i)=>s+itemValue(i),0);
  const invested=items.reduce((s,i)=>s+itemPurchase(i),0);
-
- return {
-  weight,
-  value,
-  invested,
-  profit:value-invested
- };
+ return {weight,value,invested,profit:value-invested};
 }
 
 /* AUGE / PRIVATSPHÄRE */
-
 function togglePrivacy(){
  privacyHidden=!privacyHidden;
-
- document.body.classList.toggle(
-  "private-hidden",
-  privacyHidden
- );
-
- document.getElementById("eyeButton").textContent=
-  privacyHidden?"🙈":"👁️";
+ document.body.classList.toggle("private-hidden",privacyHidden);
+ document.getElementById("eyeButton").textContent=privacyHidden?"🙈":"👁️";
 }
 
 /* NAVIGATION */
-
 function showPage(page,button){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(page).classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
-
  if(page==="stock")renderStock();
  if(page==="home")renderHome();
 }
 
 /* STARTSEITE */
-
 function renderHome(){
-
- document.getElementById("goldPrice").textContent=
-  prices.gold?money(prices.gold):"–";
-
- document.getElementById("silverPrice").textContent=
-  prices.silver?money(prices.silver):"–";
-
- document.getElementById("updated").textContent=
-  prices.updated
+ document.getElementById("goldPrice").textContent=prices.gold?money(prices.gold):"–";
+ document.getElementById("silverPrice").textContent=prices.silver?money(prices.silver):"–";
+ document.getElementById("updated").textContent=prices.updated
   ?"Letzte Aktualisierung: "+new Date(prices.updated).toLocaleString("de-DE")
   :"Noch keine Kursaktualisierung";
 
  const t=totals();
-
  document.getElementById("totalWeight").textContent=grams(t.weight);
  document.getElementById("totalValue").textContent=money(t.value);
  document.getElementById("totalInvested").textContent=money(t.invested);
-
  const p=document.getElementById("totalProfit");
-
  p.textContent=(t.profit>0?"+":"")+money(t.profit);
-
  p.className="private "+(t.profit>=0?"positive":"negative");
-
  renderPerformance();
  renderMoves();
 }
 
 /* TAGESBEWEGUNG */
-
 function renderMoves(){
-
- const previous=history
-  .filter(h=>h.date!==today())
-  .sort((a,b)=>b.date.localeCompare(a.date))[0];
-
+ const previous=history.filter(h=>h.date!==today()).sort((a,b)=>b.date.localeCompare(a.date))[0];
  for(const metal of ["gold","silver"]){
-
   const el=document.getElementById(metal+"Move");
-
   if(!previous||!previous[metal]||!prices[metal]){
-   el.textContent="Tagesbewegung: keine Vergleichsdaten";
-   continue;
+   el.textContent="Tagesbewegung: keine Vergleichsdaten";continue;
   }
-
   const change=(prices[metal]/previous[metal]-1)*100;
-
-  el.textContent=
-   "Seit letztem Tageskurs: "+
-   (change>=0?"+":"")+
-   change.toFixed(2).replace(".",",")+" %";
-
+  el.textContent="Seit letztem Tageskurs: "+(change>=0?"+":"")+change.toFixed(2).replace(".",",")+" %";
   el.className="price-sub "+(change>=0?"positive":"negative");
  }
 }
 
 /* KURSHISTORIE */
-
 function saveDailySnapshot(){
-
  if(!prices.gold&&!prices.silver)return;
-
  const d=today();
-
  const existing=history.find(h=>h.date===d);
-
- const snapshot={
-  date:d,
-  gold:prices.gold,
-  silver:prices.silver
- };
-
- if(existing){
-  Object.assign(existing,snapshot);
- }else{
-  history.push(snapshot);
- }
-
+ const snapshot={date:d,gold:prices.gold,silver:prices.silver};
+ if(existing)Object.assign(existing,snapshot);
+ else history.push(snapshot);
  history.sort((a,b)=>a.date.localeCompare(b.date));
-
- if(history.length>1500){
-  history=history.slice(-1500);
- }
+ if(history.length>1500)history=history.slice(-1500);
 }
-
 function renderPerformance(){
-
  const current=totals().value;
  const now=new Date();
-
- const periods=[
-  ["day",1,"perfDay"],
-  ["week",7,"perfWeek"],
-  ["month",30,"perfMonth"],
-  ["year",365,"perfYear"]
- ];
-
+ const periods=[["day",1,"perfDay"],["week",7,"perfWeek"],["month",30,"perfMonth"],["year",365,"perfYear"]];
  for(const [name,days,id] of periods){
-
   const start=new Date(now);
   start.setDate(start.getDate()-days);
-
   const startDate=start.toISOString().slice(0,10);
-
-  const base=history.find(h=>
-   h.date>=startDate&&h.date<today()
-  );
-
+  const base=history.find(h=>h.date>=startDate&&h.date<today());
   const el=document.getElementById(id);
-
-  if(!base){
-   el.textContent="–";
-   el.className="";
-   continue;
-  }
-
+  if(!base){el.textContent="–";el.className="";continue}
   const oldValue=items.reduce((s,i)=>{
-
    const purity=num(i.purity??i.fineness??999.9)/1000;
-
-   return s+
-    itemWeight(i)*
-    purity*
-    num(base[itemMetal(i)]);
-
+   return s+itemWeight(i)*purity*num(base[itemMetal(i)]);
   },0);
-
   const diff=current-oldValue;
-
   el.textContent=(diff>=0?"+":"")+money(diff);
   el.className=diff>=0?"positive":"negative";
  }
 }
 
 /* AKTUELLE KURSE */
-
 async function refreshPrices(){
-
  document.getElementById("status").textContent="Kurse laden …";
-
  try{
-
   const [g,s,fx]=await Promise.all([
-
-   fetch("https://api.gold-api.com/price/XAU",{cache:"no-store"})
-    .then(r=>{
-     if(!r.ok)throw Error("Goldkurs");
-     return r.json();
-    }),
-
-   fetch("https://api.gold-api.com/price/XAG",{cache:"no-store"})
-    .then(r=>{
-     if(!r.ok)throw Error("Silberkurs");
-     return r.json();
-    }),
-
-   fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})
-    .then(r=>{
-     if(!r.ok)throw Error("Wechselkurs");
-     return r.json();
-    })
-
+   fetch("https://api.gold-api.com/price/XAU",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Goldkurs");return r.json()}),
+   fetch("https://api.gold-api.com/price/XAG",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Silberkurs");return r.json()}),
+   fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Wechselkurs");return r.json()})
   ]);
-
   const goldUSD=num(g.price??g.ask??g.rate);
   const silverUSD=num(s.price??s.ask??s.rate);
   const eurPerUSD=num(fx.rates?.EUR);
-
-  if(!goldUSD||!silverUSD||!eurPerUSD){
-   throw Error("Unvollständige Kursdaten");
-  }
-
+  if(!goldUSD||!silverUSD||!eurPerUSD)throw Error("Unvollständige Kursdaten");
   prices.gold=goldUSD*eurPerUSD/OUNCE_GRAMS;
   prices.silver=silverUSD*eurPerUSD/OUNCE_GRAMS;
-
   prices.updated=new Date().toISOString();
-
-  saveDailySnapshot();
-  saveAll();
-  renderAll();
-
+  saveDailySnapshot();saveAll();renderAll();
   document.getElementById("status").textContent="Kurse aktuell";
-
  }catch(e){
-
   document.getElementById("status").textContent="Kurs nicht erreichbar";
-
   console.error(e);
  }
 }
 
 /* BESTANDSLISTE */
-
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function renderStock(){
-
  const root=document.getElementById("items");
  const filter=document.getElementById("filter").value;
-
- const list=items.filter(i=>
-  filter==="all"||itemMetal(i)===filter
- );
-
- if(!list.length){
-  root.innerHTML='<div class="empty">Noch keine Artikel vorhanden.</div>';
-  return;
- }
-
+ const list=items.filter(i=>filter==="all"||itemMetal(i)===filter);
+ if(!list.length){root.innerHTML='<div class="empty">Noch keine Artikel vorhanden.</div>';return}
  root.innerHTML=list.map(i=>{
-
-  const metal=itemMetal(i);
-  const w=itemWeight(i);
-  const value=itemValue(i);
-  const purchase=itemPurchase(i);
-  const profit=value-purchase;
-
-  const name=escapeHTML(
-   i.name||i.title||(metal==="gold"?"Gold":"Silber")
-  );
-
+  const metal=itemMetal(i),w=itemWeight(i),value=itemValue(i),purchase=itemPurchase(i),profit=value-purchase;
+  const name=escapeHTML(i.name||i.title||(metal==="gold"?"Gold":"Silber"));
   const invoice=i.invoice;
-
+  const safeId=escapeHTML(String(i.id));
   return `
   <div class="item">
-
    <div class="item-top">
-    <div class="item-name">
-     ${metal==="gold"?"🟡":"⚪"} ${name}
-    </div>
-
-    <span class="tag">
-     ${metal==="gold"?"Gold":"Silber"}
-    </span>
+    <div class="item-name">${metal==="gold"?"🟡":"⚪"} ${name}</div>
+    <span class="tag">${metal==="gold"?"Gold":"Silber"}</span>
    </div>
-
    <div class="item-details">
-
-    <div>
-     Gewicht
-     <strong class="private">${grams(w)}</strong>
-    </div>
-
-    <div>
-     Einkauf
-     <strong class="private">${money(purchase)}</strong>
-    </div>
-
-    <div>
-     Aktueller Wert
-     <strong class="private">${money(value)}</strong>
-    </div>
-
-    <div>
-     Gewinn / Verlust
-     <strong class="private ${profit>=0?"positive":"negative"}">
-      ${profit>=0?"+":""}${money(profit)}
-     </strong>
-    </div>
-
+    <div>Gewicht<strong class="private">${grams(w)}</strong></div>
+    <div>Einkauf<strong class="private">${money(purchase)}</strong></div>
+    <div>Aktueller Wert<strong class="private">${money(value)}</strong></div>
+    <div>Gewinn / Verlust<strong class="private ${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</strong></div>
    </div>
-
    <div class="item-actions">
-
-    <button class="small" onclick="editItem('${String(i.id)}')">
-     ✏️ Bearbeiten
-    </button>
-
-    ${invoice
-     ?`<button class="small" onclick="viewInvoice('${String(i.id)}')">🧾 Rechnung</button>`
-     :`<button class="small" onclick="editItem('${String(i.id)}')">＋ Rechnung</button>`
-    }
-
-    <button class="small danger" onclick="deleteItem('${String(i.id)}')">
-     ✕
-    </button>
-
-    <span class="invoice-status">
-     ${invoice?"Rechnung vorhanden":"Keine Rechnung"}
-    </span>
-
+    <button class="small" onclick="editItem('${safeId}')">✏️ Bearbeiten</button>
+    ${invoice?`<button class="small" onclick="viewInvoice('${safeId}')">🧾 Rechnung</button>`:`<button class="small" onclick="editItem('${safeId}')">＋ Rechnung</button>`}
+    <button class="small danger" onclick="deleteItem('${safeId}')">✕</button>
+    <span class="invoice-status">${invoice?"Rechnung vorhanden":"Keine Rechnung"}</span>
    </div>
-
   </div>`;
-
  }).join("");
 }
 
 /* ARTIKEL BEARBEITEN */
-
 function openForm(id){
-
  document.getElementById("formOverlay").classList.remove("hidden");
-
- document.getElementById("formTitle").textContent=
-  id?"Artikel bearbeiten":"Artikel hinzufügen";
-
+ document.getElementById("formTitle").textContent=id?"Artikel bearbeiten":"Artikel hinzufügen";
  document.getElementById("editId").value=id||"";
-
  const i=id?items.find(x=>String(x.id)===String(id)):null;
-
- document.getElementById("fType").value=
-  i?itemMetal(i):"gold";
-
- document.getElementById("fName").value=
-  i?(i.name||i.title||""):"";
-
- document.getElementById("fWeight").value=
-  i?num(i.w??i.weight):"";
-
- document.getElementById("fQty").value=
-  i?num(i.qty??i.quantity??1):1;
-
- document.getElementById("fPurity").value=
-  i?num(i.purity??i.fineness??999.9):999.9;
-
- document.getElementById("fPurchase").value=
-  i?itemPurchase(i):"";
-
- document.getElementById("fDate").value=
-  i?(i.date||i.purchaseDate||""):"";
-
- document.getElementById("fNote").value=
-  i?(i.note||i.notes||""):"";
-
+ document.getElementById("fType").value=i?itemMetal(i):"gold";
+ document.getElementById("fName").value=i?(i.name||i.title||""):"";
+ document.getElementById("fWeight").value=i?num(i.w??i.weight):"";
+ document.getElementById("fQty").value=i?num(i.qty??i.quantity??1):1;
+ document.getElementById("fPurity").value=i?num(i.purity??i.fineness??999.9):999.9;
+ document.getElementById("fPurchase").value=i?itemPurchase(i):"";
+ document.getElementById("fDate").value=i?(i.date||i.purchaseDate||""):"";
+ document.getElementById("fNote").value=i?(i.note||i.notes||""):"";
  invoiceData=i?.invoice||null;
-
  document.getElementById("fInvoice").value="";
-
  showInvoicePreview();
 }
-
-function closeForm(){
- document.getElementById("formOverlay").classList.add("hidden");
-}
+function closeForm(){document.getElementById("formOverlay").classList.add("hidden")}
 
 /* RECHNUNGSBILDER */
-
 async function previewInvoice(input){
-
  const file=input.files?.[0];
-
  if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Bitte eine Bilddatei auswählen.");
-  return;
- }
-
+ if(!file.type.startsWith("image/")){alert("Bitte eine Bilddatei auswählen.");return}
  try{
   invoiceData=await compressImage(file);
   showInvoicePreview();
- }catch(e){
-  alert("Das Rechnungsbild konnte nicht verarbeitet werden.");
- }
+ }catch(e){alert("Das Rechnungsbild konnte nicht verarbeitet werden.")}
 }
-
 function compressImage(file){
-
  return new Promise((resolve,reject)=>{
-
   const reader=new FileReader();
-
   reader.onerror=reject;
-
   reader.onload=()=>{
-
    const img=new Image();
-
    img.onerror=reject;
-
    img.onload=()=>{
-
     const max=1500;
-
-    const scale=Math.min(
-     1,
-     max/Math.max(img.width,img.height)
-    );
-
+    const scale=Math.min(1,max/Math.max(img.width,img.height));
     const canvas=document.createElement("canvas");
-
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
-
-    canvas.getContext("2d").drawImage(
-     img,0,0,canvas.width,canvas.height
-    );
-
+    const ctx=canvas.getContext("2d");
+    if(!ctx){reject(Error("Bildverarbeitung nicht verfügbar"));return}
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
     resolve(canvas.toDataURL("image/jpeg",0.76));
    };
-
    img.src=reader.result;
   };
-
   reader.readAsDataURL(file);
  });
 }
-
 function showInvoicePreview(){
-
  const area=document.getElementById("invoicePreviewArea");
  const remove=document.getElementById("removeInvoice");
-
  if(invoiceData){
-
-  area.innerHTML=
-   '<img class="invoice-preview" src="'+invoiceData+'" alt="Rechnungsvorschau">';
-
+  area.innerHTML='<img class="invoice-preview" src="'+invoiceData+'" alt="Rechnungsvorschau">';
   remove.classList.remove("hidden");
-
  }else{
-
-  area.innerHTML=
-   '<p class="muted">Noch kein Rechnungsbild hinterlegt.</p>';
-
+  area.innerHTML='<p class="muted">Noch kein Rechnungsbild hinterlegt.</p>';
   remove.classList.add("hidden");
  }
 }
-
 function removeInvoice(){
-
  invoiceData=null;
-
  document.getElementById("fInvoice").value="";
-
  showInvoicePreview();
 }
 
 /* ARTIKEL SPEICHERN */
-
 function saveItem(){
-
  const id=document.getElementById("editId").value;
-
  const weight=num(document.getElementById("fWeight").value);
-
- const qty=Math.max(
-  1,
-  Math.floor(num(document.getElementById("fQty").value)||1)
- );
-
+ const qty=Math.max(1,Math.floor(num(document.getElementById("fQty").value)||1));
  const purchase=num(document.getElementById("fPurchase").value);
-
- if(weight<=0){
-  alert("Bitte ein gültiges Gewicht eingeben.");
-  return;
- }
-
- if(purchase<0){
-  alert("Der Einkaufspreis darf nicht negativ sein.");
-  return;
- }
-
+ if(weight<=0){alert("Bitte ein gültiges Gewicht eingeben.");return}
+ if(purchase<0){alert("Der Einkaufspreis darf nicht negativ sein.");return}
  const obj={
-
   id:id||String(Date.now())+Math.random().toString(16).slice(2,6),
-
   t:document.getElementById("fType").value,
-
   name:document.getElementById("fName").value.trim(),
-
-  w:weight,
-  qty:qty,
-
+  w:weight,qty:qty,
   purity:num(document.getElementById("fPurity").value)||999.9,
-
   p:purchase,
-
   date:document.getElementById("fDate").value,
-
   note:document.getElementById("fNote").value,
-
   invoice:invoiceData
  };
-
  if(id){
-
   const index=items.findIndex(x=>String(x.id)===String(id));
-
   if(index>=0)items[index]=obj;
-
- }else{
-
-  items.push(obj);
- }
-
+ }else items.push(obj);
  try{
-
-  persist();
-  closeForm();
-  renderStock();
-
+  persist();closeForm();renderStock();
  }catch(e){
-
-  alert(
-   "Speichern nicht möglich. Möglicherweise ist der Speicher durch Rechnungsbilder voll. Bitte ein kleineres Bild verwenden oder alte Bilder entfernen."
-  );
+  alert("Speichern nicht möglich. Möglicherweise ist der Speicher durch Rechnungsbilder voll. Bitte ein kleineres Bild verwenden oder alte Bilder entfernen.");
  }
 }
-
-function editItem(id){
- openForm(id);
-}
-
+function editItem(id){openForm(id)}
 function deleteItem(id){
-
  if(!confirm("Diesen Artikel wirklich löschen?"))return;
-
  items=items.filter(i=>String(i.id)!==String(id));
-
- persist();
- renderStock();
+ persist();renderStock();
 }
 
-/* RECHNUNG ANZEIGEN */
-
+/* EINZELNE RECHNUNG ANZEIGEN */
 function viewInvoice(id){
-
  const i=items.find(x=>String(x.id)===String(id));
-
- if(!i?.invoice){
-  alert("Für diesen Artikel ist keine Rechnung hinterlegt.");
-  return;
- }
-
+ if(!i?.invoice){alert("Für diesen Artikel ist keine Rechnung hinterlegt.");return}
  const win=window.open();
-
- if(!win){
-  alert("Bitte Pop-ups für diese App erlauben.");
-  return;
- }
-
- win.document.write(
-  '<html><head><title>Einkaufsrechnung</title>'+
-  '<meta name="viewport" content="width=device-width,initial-scale=1">'+
-  '</head><body style="margin:0;background:#111;display:flex;justify-content:center">'+
-  '<img src="'+i.invoice+'" style="max-width:100%;height:auto;object-fit:contain">'+
-  '</body></html>'
- );
-
+ if(!win){alert("Bitte Pop-ups für diese App erlauben.");return}
+ win.document.write('<html><head><title>Einkaufsrechnung</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#111;display:flex;justify-content:center"><img src="'+i.invoice+'" style="max-width:100%;height:auto;object-fit:contain"></body></html>');
  win.document.close();
 }
 
-/* ALLE EINKAUFSRECHNUNGEN ALS PDF / DRUCKEN */
-
+/* ALLE RECHNUNGEN IN DER APP ANZEIGEN */
 function exportAllInvoices(){
-
  const status=document.getElementById("invoiceExportStatus");
-
- const invoices=items.filter(i=>
-  typeof i.invoice==="string"&&i.invoice.startsWith("data:image/")
- );
-
+ const invoices=items.filter(i=>typeof i.invoice==="string"&&i.invoice.startsWith("data:image/"));
  if(!invoices.length){
   status.textContent="Es sind noch keine Rechnungsbilder hinterlegt.";
   alert("Keine Einkaufsrechnungen vorhanden.");
   return;
  }
-
- // Fenster direkt beim Klick öffnen, damit iOS den Vorgang nicht blockiert.
- const win=window.open("","_blank");
-
- if(!win){
-  alert("Bitte Pop-ups für diese App erlauben und erneut versuchen.");
-  return;
- }
-
  const pages=invoices.map((i,index)=>{
-
   const name=escapeHTML(i.name||i.title||"Edelmetall");
   const metal=itemMetal(i)==="gold"?"Gold":"Silber";
   const weight=grams(itemWeight(i));
   const date=escapeHTML(i.date||i.purchaseDate||"Kein Kaufdatum hinterlegt");
-  const image=i.invoice;
-
   return `
    <section class="invoice-page">
     <div class="invoice-heading">
@@ -1426,382 +701,128 @@ function exportAllInvoices(){
      <p>${metal} · ${weight} · Kaufdatum: ${date}</p>
      <p>Rechnung ${index+1} von ${invoices.length}</p>
     </div>
-    <img src="${image}" alt="Einkaufsrechnung ${index+1}">
-   </section>
-  `;
+    <img src="${i.invoice}" alt="Einkaufsrechnung ${index+1}">
+   </section>`;
  }).join("");
-
- win.document.open();
- win.document.write(`
- <!DOCTYPE html>
- <html lang="de">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Alle Einkaufsrechnungen</title>
-  <style>
-   *{box-sizing:border-box}
-   body{
-    margin:0;
-    padding:20px;
-    font-family:Arial,sans-serif;
-    color:#111;
-    background:#eee;
-   }
-   .toolbar{
-    position:sticky;
-    top:0;
-    z-index:2;
-    padding:12px;
-    margin:-20px -20px 20px;
-    background:#202c3d;
-    color:white;
-    text-align:center;
-   }
-   .toolbar button{
-    padding:12px 20px;
-    border:0;
-    border-radius:9px;
-    background:#e7b94f;
-    color:#18202b;
-    font-weight:bold;
-    font-size:16px;
-   }
-   .invoice-page{
-    width:100%;
-    min-height:250mm;
-    padding:10mm;
-    margin:0 auto 20px;
-    background:white;
-    page-break-after:always;
-    break-after:page;
-    overflow:hidden;
-   }
-   .invoice-page:last-child{
-    page-break-after:auto;
-    break-after:auto;
-   }
-   .invoice-heading{
-    border-bottom:1px solid #ddd;
-    margin-bottom:12mm;
-    padding-bottom:5mm;
-   }
-   .invoice-heading h2{
-    margin:0 0 5px;
-    font-size:18px;
-   }
-   .invoice-heading p{
-    margin:4px 0;
-    font-size:11px;
-    color:#555;
-   }
-   .invoice-page img{
-    display:block;
-    max-width:100%;
-    max-height:210mm;
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    margin:0 auto;
-   }
-   @page{
-    size:A4 portrait;
-    margin:0;
-   }
-   @media print{
-    body{padding:0;background:white}
-    .toolbar{display:none}
-    .invoice-page{
-     width:210mm;
-     height:297mm;
-     min-height:0;
-     margin:0;
-     padding:10mm;
-     overflow:hidden;
-    }
-    .invoice-page img{
-     max-height:210mm;
-    }
-   }
-  </style>
- </head>
- <body>
-  <div class="toolbar">
-   <p>${invoices.length} Einkaufsrechnung(en) zusammengestellt</p>
-   <button onclick="window.print()">PDF erstellen / Drucken</button>
-   <p style="font-size:12px">Über die Druckoption kannst du die Rechnungen sichern oder ausdrucken.</p>
-  </div>
-  ${pages}
-  <script>
-   window.addEventListener("load",()=>{
-    const imgs=Array.from(document.images);
-    Promise.all(imgs.map(img=>{
-     if(img.complete)return Promise.resolve();
-     return new Promise(resolve=>{
-      img.onload=resolve;
-      img.onerror=resolve;
-     });
-    })).then(()=>{
-     document.body.dataset.ready="true";
-    });
-   });
-  <\/script>
- </body>
- </html>
- `);
- win.document.close();
-
- status.textContent=invoices.length+" Rechnung(en) zusammengestellt. Im neuen Fenster auf „PDF erstellen / Drucken“ tippen.";
+ document.getElementById("invoicePrintPages").innerHTML=pages;
+ document.getElementById("invoicePrintCount").textContent=
+  invoices.length+" Rechnung(en) – jede Rechnung wird auf einer eigenen A4-Seite angezeigt.";
+ document.getElementById("invoicePrintOverlay").classList.add("active");
+ document.getElementById("invoiceExportStatus").textContent=
+  invoices.length+" Rechnung(en) in der Druckansicht geöffnet.";
+ window.scrollTo(0,0);
+}
+function closeInvoicePrint(){
+ document.getElementById("invoicePrintOverlay").classList.remove("active");
+ document.getElementById("invoicePrintPages").innerHTML="";
+}
+function printAllInvoices(){
+ const overlay=document.getElementById("invoicePrintOverlay");
+ if(!overlay.classList.contains("active"))return;
+ const images=Array.from(overlay.querySelectorAll("img"));
+ const waitForImages=images.map(img=>{
+  if(img.complete&&img.naturalWidth>0)return Promise.resolve();
+  return new Promise(resolve=>{
+   img.onload=resolve;
+   img.onerror=resolve;
+  });
+ });
+ Promise.all(waitForImages).then(()=>{
+  setTimeout(()=>window.print(),250);
+ });
 }
 
 /* SPEICHERN UND AKTUALISIEREN */
-
-function persist(){
-
- saveAll();
- renderAll();
-}
+function persist(){saveAll();renderAll()}
+function renderAll(){renderHome();renderStock()}
 
 /* JSON-SICHERUNG */
-
 function downloadBackup(){
-
- const data={
-  app:"My Precious Metals",
-  version:7,
-  created:new Date().toISOString(),
-  items,
-  prices,
-  history
- };
-
- const blob=new Blob(
-  [JSON.stringify(data,null,2)],
-  {type:"application/json"}
- );
-
+ const data={app:"My Precious Metals",version:7,created:new Date().toISOString(),items,prices,history};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
-
  const a=document.createElement("a");
-
- a.href=url;
- a.download="My-Precious-Metals-Sicherung.json";
- a.click();
-
+ a.href=url;a.download="My-Precious-Metals-Sicherung.json";a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 function restoreBackup(){
-
  const file=document.getElementById("backupFile").files[0];
-
- if(!file){
-  alert("Bitte zuerst eine JSON-Datei auswählen.");
-  return;
- }
-
+ if(!file){alert("Bitte zuerst eine JSON-Datei auswählen.");return}
  const reader=new FileReader();
-
  reader.onload=()=>{
-
   try{
-
    const data=JSON.parse(reader.result);
-
    const restored=Array.isArray(data)?data:data.items;
-
-   if(!Array.isArray(restored)){
-    throw Error("Keine Artikelliste gefunden.");
-   }
-
-   if(!confirm("Vorhandene Bestände durch die Sicherung ersetzen?")){
-    return;
-   }
-
+   if(!Array.isArray(restored))throw Error("Keine Artikelliste gefunden.");
+   if(!confirm("Vorhandene Bestände durch die Sicherung ersetzen?"))return;
    items=restored;
-
    if(data.prices)prices=data.prices;
-
-   if(Array.isArray(data.history)){
-    history=data.history;
-   }
-
-   persist();
-
-   alert("Sicherung wiederhergestellt.");
-
-  }catch(e){
-
-   alert("Fehler: "+e.message);
-  }
+   if(Array.isArray(data.history))history=data.history;
+   persist();alert("Sicherung wiederhergestellt.");
+  }catch(e){alert("Fehler: "+e.message)}
  };
-
  reader.readAsText(file);
 }
 
 /* APPLE-NOTIZEN-IMPORT */
-
 function importNotes(){
-
  const raw=document.getElementById("notesText").value.trim();
-
  const out=document.getElementById("importStatus");
-
- if(!raw){
-  out.textContent="Bitte zuerst den Text einfügen.";
-  return;
- }
-
+ if(!raw){out.textContent="Bitte zuerst den Text einfügen.";return}
  try{
-
   let data;
-
-  try{
-
-   data=JSON.parse(raw);
-
-  }catch(e){
-
+  try{data=JSON.parse(raw)}
+  catch(e){
    const first=raw.indexOf("[");
    const last=raw.lastIndexOf("]");
-
-   if(first>=0&&last>first){
-
-    data=JSON.parse(raw.slice(first,last+1));
-
-   }else{
-
-    throw Error(
-     "Der Text ist kein lesbares JSON. Bitte sende mir ein Beispiel aus deiner Notiz."
-    );
-   }
+   if(first>=0&&last>first)data=JSON.parse(raw.slice(first,last+1));
+   else throw Error("Der Text ist kein lesbares JSON. Bitte sende mir ein Beispiel aus deiner Notiz.");
   }
-
-  const source=Array.isArray(data)
-   ?data
-   :(data.items||data.articles||data.bestand);
-
-  if(!Array.isArray(source)){
-   throw Error("Keine Artikelliste gefunden.");
-  }
-
+  const source=Array.isArray(data)?data:(data.items||data.articles||data.bestand);
+  if(!Array.isArray(source))throw Error("Keine Artikelliste gefunden.");
   const imported=source.map((x,index)=>{
-
-   const tr=String(
-    x.t??x.type??x.metal??x.metall??"gold"
-   ).toLowerCase();
-
-   const type=
-    tr.includes("silber")||
-    tr.includes("silver")||
-    tr==="ag"
-    ?"silver":"gold";
-
+   const tr=String(x.t??x.type??x.metal??x.metall??"gold").toLowerCase();
+   const type=tr.includes("silber")||tr.includes("silver")||tr==="ag"?"silver":"gold";
    return {
-
     ...x,
-
     id:String(x.id??("import-"+Date.now()+"-"+index)),
-
     t:type,
-
-    name:String(
-     x.name??x.title??x.bezeichnung??type
-    ),
-
-    w:num(
-     x.w??x.weight??x.grams??x.gewicht
-    ),
-
-    qty:Math.max(
-     1,
-     num(x.qty??x.quantity??x.anzahl??1)
-    ),
-
-    purity:num(
-     x.purity??x.fineness??x.feingehalt??999.9
-    )||999.9,
-
-    p:num(
-     x.p??x.purchase??x.purchasePrice??x.einkaufspreis??x.price??0
-    ),
-
+    name:String(x.name??x.title??x.bezeichnung??type),
+    w:num(x.w??x.weight??x.grams??x.gewicht),
+    qty:Math.max(1,num(x.qty??x.quantity??x.anzahl??1)),
+    purity:num(x.purity??x.fineness??x.feingehalt??999.9)||999.9,
+    p:num(x.p??x.purchase??x.purchasePrice??x.einkaufspreis??x.price??0),
     date:x.date??x.purchaseDate??x.kaufdatum??"",
-
     note:x.note??x.notes??x.notiz??"",
-
     invoice:x.invoice??null
    };
-
   }).filter(x=>x.w>0);
-
-  if(!imported.length){
-   throw Error("Keine Artikel mit gültigem Gewicht gefunden.");
-  }
-
+  if(!imported.length)throw Error("Keine Artikel mit gültigem Gewicht gefunden.");
   const ids=new Set(items.map(i=>String(i.id)));
-
   imported.forEach(i=>{
-
-   if(ids.has(String(i.id))){
-
-    i.id=
-     "import-"+Date.now()+"-"+Math.random().toString(16).slice(2);
-   }
-
+   if(ids.has(String(i.id)))i.id="import-"+Date.now()+"-"+Math.random().toString(16).slice(2);
    items.push(i);
   });
-
   persist();
-
   out.textContent=imported.length+" Artikel importiert.";
-
   document.getElementById("notesText").value="";
-
- }catch(e){
-
-  out.textContent="Import fehlgeschlagen: "+e.message;
- }
+ }catch(e){out.textContent="Import fehlgeschlagen: "+e.message}
 }
 
 /* ALLE DATEN LÖSCHEN */
-
 function clearAll(){
-
- if(!confirm("Alle Bestände, Rechnungen und Kursverläufe löschen?")){
-  return;
- }
-
- if(!confirm("Sicher? Dieser Vorgang kann nicht rückgängig gemacht werden.")){
-  return;
- }
-
- items=[];
- history=[];
- prices={gold:0,silver:0,updated:null};
-
- persist();
+ if(!confirm("Alle Bestände, Rechnungen und Kursverläufe löschen?"))return;
+ if(!confirm("Sicher? Dieser Vorgang kann nicht rückgängig gemacht werden."))return;
+ items=[];history=[];prices={gold:0,silver:0,updated:null};persist();
 }
 
 /* INITIALISIERUNG */
-
-function renderAll(){
- renderHome();
- renderStock();
-}
-
 renderAll();
 refreshPrices();
-
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden)refreshPrices();
 });
-
-window.addEventListener("pageshow",()=>{
- refreshPrices();
-});
-
+window.addEventListener("pageshow",()=>refreshPrices());
 </script>
-
 </body>
 </html>
