@@ -49,14 +49,116 @@ main{
 }
 .page{display:none;max-width:850px;margin:auto}
 .page.active{display:block}
-#home.active{height:100%;overflow:hidden}
-h1{font-size:24px;margin:7px 0 15px}
-h2{font-size:17px;margin:0 0 12px}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:19px;padding:15px;margin-bottom:12px;
+
+/* STARTSEITE KOMPAKT – OHNE SCROLLEN */
+#home.active{
+ height:100%;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
 }
-.price-grid,.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#home h1{
+ flex:0 0 auto;
+ font-size:21px;
+ margin:0 0 8px;
+}
+#home .panel{
+ padding:10px;
+ margin-bottom:8px;
+ border-radius:15px;
+}
+#home h2{
+ font-size:14px;
+ margin:0 0 8px;
+}
+#home .price-grid,#home .stats-grid{
+ gap:7px;
+}
+#home .price-card{
+ padding:8px 9px;
+ border-radius:12px;
+}
+#home .price-name{font-size:11px}
+#home .price-value{
+ font-size:19px;
+ margin:4px 0 2px;
+}
+#home .price-sub{font-size:10px}
+#home .muted{
+ font-size:10px;
+ margin-top:5px!important;
+}
+#home .periods{
+ gap:5px;
+ margin-top:7px;
+}
+#home .period{
+ padding:6px 2px;
+ border-radius:8px;
+}
+#home .period span{font-size:9px}
+#home .period strong{
+ font-size:11px;
+ margin-top:3px;
+}
+#home .holding-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+ margin-bottom:8px;
+}
+#home .holding-card{
+ min-width:0;
+ border-radius:12px;
+ padding:8px;
+ background:var(--card);
+}
+#home .holding-card.gold-holding{
+ border:1px solid #80652e;
+ background:linear-gradient(145deg,#493a20,#293244);
+}
+#home .holding-card.silver-holding{
+ border:1px solid #627186;
+ background:linear-gradient(145deg,#344256,#253246);
+}
+#home .holding-title{
+ font-size:12px;
+ font-weight:750;
+ margin-bottom:6px;
+}
+#home .holding-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ margin-top:5px;
+}
+#home .holding-row span{
+ font-size:10px;
+ color:var(--muted);
+}
+#home .holding-row strong{
+ font-size:13px;
+ font-weight:800;
+ text-align:right;
+ overflow-wrap:anywhere;
+}
+#home .stat{
+ padding:8px;
+ border-radius:10px;
+}
+#home .stat span{font-size:10px}
+#home .stat strong{
+ font-size:14px;
+ margin-top:3px;
+}
+#home .portfolio-heading{
+ font-size:13px;
+ margin:0 0 7px;
+}
+.price-grid,.stats-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
 .price-card{border-radius:16px;padding:13px;background:var(--card);min-width:0}
 .price-card.gold{border:1px solid #80652e;background:linear-gradient(145deg,#493a20,#293244)}
 .price-card.silver{border:1px solid #627186;background:linear-gradient(145deg,#344256,#253246)}
@@ -110,8 +212,7 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
 #invoicePrintOverlay{
  position:fixed;inset:0;z-index:20;
  display:none;background:#10151d;
- overflow-y:auto;
- padding:0;
+ overflow-y:auto;padding:0;
 }
 #invoicePrintOverlay.active{display:block}
 .invoice-toolbar{
@@ -126,22 +227,15 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
 .invoice-toolbar-buttons button{flex:1;min-width:0}
 .invoice-print-pages{padding:12px}
 .invoice-page{
- background:white;color:#111;
- border-radius:8px;
- padding:18px;margin:0 auto 15px;
- max-width:800px;
- min-height:300px;
+ background:white;color:#111;border-radius:8px;
+ padding:18px;margin:0 auto 15px;max-width:800px;min-height:300px;
 }
-.invoice-heading{
- border-bottom:1px solid #ddd;
- margin-bottom:15px;padding-bottom:10px;
-}
+.invoice-heading{border-bottom:1px solid #ddd;margin-bottom:15px;padding-bottom:10px}
 .invoice-heading h2{color:#111;margin:0 0 5px;font-size:18px}
 .invoice-heading p{color:#555;margin:4px 0;font-size:12px}
 .invoice-page img{
  display:block;max-width:100%;max-height:850px;
- width:auto;height:auto;object-fit:contain;
- margin:0 auto;
+ width:auto;height:auto;object-fit:contain;margin:0 auto;
 }
 .invoice-no-image{color:#555;text-align:center;padding:30px}
 
@@ -162,25 +256,16 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
  .invoice-toolbar{display:none!important}
  .invoice-print-pages{padding:0!important;margin:0!important}
  .invoice-page{
-  display:block!important;
-  width:210mm!important;height:297mm!important;
+  display:block!important;width:210mm!important;height:297mm!important;
   max-width:none!important;min-height:0!important;
-  margin:0!important;padding:10mm!important;
-  border-radius:0!important;
-  overflow:hidden!important;
-  page-break-after:always!important;
-  break-after:page!important;
+  margin:0!important;padding:10mm!important;border-radius:0!important;
+  overflow:hidden!important;page-break-after:always!important;break-after:page!important;
  }
- .invoice-page:last-child{
-  page-break-after:auto!important;
-  break-after:auto!important;
- }
+ .invoice-page:last-child{page-break-after:auto!important;break-after:auto!important}
  .invoice-heading{margin-bottom:8mm!important}
  .invoice-page img{
-  max-width:100%!important;
-  max-height:235mm!important;
-  width:auto!important;height:auto!important;
-  object-fit:contain!important;
+  max-width:100%!important;max-height:235mm!important;
+  width:auto!important;height:auto!important;object-fit:contain!important;
  }
 }
 @media(max-width:380px){
@@ -191,14 +276,34 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
  .period strong{font-size:10px}
  .invoice-toolbar-buttons button{font-size:12px;padding:10px 6px}
 }
-@media(max-height:720px){
- #home .panel{padding:10px;margin-bottom:8px}
- #home h1{margin:2px 0 9px;font-size:21px}
- #home .price-card{padding:9px}
- #home .price-value{font-size:20px;margin:5px 0}
- #home .stat{padding:8px}
- #home .stat strong{font-size:15px;margin-top:4px}
- #home .period{padding:6px 2px}
+@media(max-height:760px){
+ #home h1{font-size:19px;margin-bottom:5px}
+ #home .panel{padding:8px;margin-bottom:6px}
+ #home .price-card{padding:7px}
+ #home .price-value{font-size:17px}
+ #home .holding-card{padding:6px}
+ #home .holding-row{margin-top:4px}
+ #home .holding-row strong{font-size:12px}
+ #home .stat{padding:6px}
+ #home .stat strong{font-size:13px}
+ #home .period{padding:5px 2px}
+}
+@media(max-height:680px){
+ #home h1{font-size:17px;margin-bottom:4px}
+ #home .panel{padding:6px;margin-bottom:5px}
+ #home h2{font-size:12px;margin-bottom:5px}
+ #home .price-card{padding:5px}
+ #home .price-value{font-size:15px;margin:2px 0}
+ #home .holding-card{padding:5px}
+ #home .holding-title{font-size:10px;margin-bottom:4px}
+ #home .holding-row{margin-top:3px}
+ #home .holding-row span{font-size:9px}
+ #home .holding-row strong{font-size:11px}
+ #home .stat{padding:5px}
+ #home .stat span{font-size:9px}
+ #home .stat strong{font-size:12px;margin-top:2px}
+ #home .period{padding:4px 2px}
+ #home .period strong{font-size:10px}
 }
 </style>
 </head>
@@ -216,6 +321,7 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
 <main>
 <section id="home" class="page active">
  <h1>Übersicht</h1>
+
  <div class="panel">
   <h2>Aktuelle Edelmetallkurse</h2>
   <div class="price-grid">
@@ -230,8 +336,8 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
     <div class="price-sub" id="silverMove">Tagesbewegung: –</div>
    </div>
   </div>
-  <div class="muted" style="margin-top:9px" id="updated">Noch keine Aktualisierung</div>
-  <h2 style="margin-top:17px">Wertentwicklung</h2>
+  <div class="muted" id="updated">Noch keine Aktualisierung</div>
+  <h2 style="margin-top:10px">Wertentwicklung</h2>
   <div class="periods">
    <div class="period"><span>Heute</span><strong id="perfDay">–</strong></div>
    <div class="period"><span>Woche</span><strong id="perfWeek">–</strong></div>
@@ -239,8 +345,45 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
    <div class="period"><span>Jahr</span><strong id="perfYear">–</strong></div>
   </div>
  </div>
+
  <div class="panel">
-  <h2>Mein Gold- und Silberbestand</h2>
+  <h2>Mein Edelmetallbestand</h2>
+
+  <div class="holding-grid">
+   <div class="holding-card gold-holding">
+    <div class="holding-title">🟡 Mein Gold</div>
+    <div class="holding-row">
+     <span>Stückzahl</span>
+     <strong class="private" id="goldHoldingCount">0 Stück</strong>
+    </div>
+    <div class="holding-row">
+     <span>Gesamtgewicht</span>
+     <strong class="private" id="goldHoldingWeight">0 g</strong>
+    </div>
+    <div class="holding-row">
+     <span>Aktueller Wert</span>
+     <strong class="private" id="goldHoldingValue">0 €</strong>
+    </div>
+   </div>
+
+   <div class="holding-card silver-holding">
+    <div class="holding-title">⚪ Mein Silber</div>
+    <div class="holding-row">
+     <span>Stückzahl</span>
+     <strong class="private" id="silverHoldingCount">0 Stück</strong>
+    </div>
+    <div class="holding-row">
+     <span>Gesamtgewicht</span>
+     <strong class="private" id="silverHoldingWeight">0 g</strong>
+    </div>
+    <div class="holding-row">
+     <span>Aktueller Wert</span>
+     <strong class="private" id="silverHoldingValue">0 €</strong>
+    </div>
+   </div>
+  </div>
+
+  <h2 class="portfolio-heading">Gesamter Bestand</h2>
   <div class="stats-grid">
    <div class="stat"><span>Gesamtgewicht</span><strong class="private" id="totalWeight">0 g</strong></div>
    <div class="stat"><span>Aktueller Gesamtwert</span><strong class="private" id="totalValue">0 €</strong></div>
@@ -302,7 +445,6 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
  <button onclick="showPage('manage',this)"><b>⚙</b>Verwaltung</button>
 </nav>
 
-<!-- ARTIKEL-FORMULAR -->
 <div id="formOverlay" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:5;overflow:auto;padding:18px">
  <div class="panel" style="max-width:520px;margin:20px auto">
   <h2 id="formTitle">Artikel hinzufügen</h2>
@@ -323,7 +465,6 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
   <input id="fDate" type="date">
   <label>Notiz</label>
   <textarea id="fNote" style="min-height:65px"></textarea>
-
   <div class="panel" style="margin-top:13px;padding:12px">
    <h2>🧾 Einkaufsrechnung hinterlegen</h2>
    <p class="muted">Wähle ein Rechnungsfoto aus deiner Galerie oder fotografiere die Rechnung direkt.</p>
@@ -332,7 +473,6 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
    <div id="invoicePreviewArea"></div>
    <button class="small danger hidden" id="removeInvoice" onclick="removeInvoice()">Rechnungsbild entfernen</button>
   </div>
-
   <div class="row" style="margin-top:12px">
    <button class="primary" onclick="saveItem()">Speichern</button>
    <button onclick="closeForm()">Abbrechen</button>
@@ -340,7 +480,6 @@ body.private-hidden .private{filter:blur(8px);user-select:none}
  </div>
 </div>
 
-<!-- RECHNUNGEN: DRUCKANSICHT DIREKT IN DER APP -->
 <div id="invoicePrintOverlay">
  <div class="invoice-toolbar">
   <h2>🧾 Deine Einkaufsrechnungen</h2>
@@ -367,7 +506,6 @@ let history=loadJSON(HISTORY_KEY,[]);
 let invoiceData=null;
 let privacyHidden=false;
 
-/* DATENSPEICHERUNG */
 function loadJSON(key,fallback){
  try{
   const v=localStorage.getItem(key);
@@ -379,8 +517,6 @@ function saveAll(){
  localStorage.setItem(PRICE_KEY,JSON.stringify(prices));
  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
 }
-
-/* ZAHLEN UND FORMAT */
 function num(v){
  if(typeof v==="number")return Number.isFinite(v)?v:0;
  if(v===null||v===undefined||v==="")return 0;
@@ -400,13 +536,15 @@ function grams(v){
 }
 function today(){return new Date().toISOString().slice(0,10)}
 
-/* ARTIKELDATEN */
 function itemMetal(i){
  const t=String(i.t??i.type??i.metal??"").toLowerCase();
  return t.includes("silber")||t.includes("silver")||t==="ag"?"silver":"gold";
 }
 function itemWeight(i){
  return num(i.w??i.weight??i.grams??0)*Math.max(1,num(i.qty??i.quantity??1));
+}
+function itemQuantity(i){
+ return Math.max(1,Math.floor(num(i.qty??i.quantity??1)||1));
 }
 function itemPurchase(i){
  return num(i.p??i.purchase??i.purchasePrice??i.price??0);
@@ -446,6 +584,27 @@ function renderHome(){
  document.getElementById("updated").textContent=prices.updated
   ?"Letzte Aktualisierung: "+new Date(prices.updated).toLocaleString("de-DE")
   :"Noch keine Kursaktualisierung";
+
+ const goldItems=items.filter(i=>itemMetal(i)==="gold");
+ const silverItems=items.filter(i=>itemMetal(i)==="silver");
+
+ const goldCount=goldItems.reduce((s,i)=>s+itemQuantity(i),0);
+ const silverCount=silverItems.reduce((s,i)=>s+itemQuantity(i),0);
+
+ const goldWeight=goldItems.reduce((s,i)=>s+itemWeight(i),0);
+ const silverWeight=silverItems.reduce((s,i)=>s+itemWeight(i),0);
+ const goldValue=goldItems.reduce((s,i)=>s+itemValue(i),0);
+ const silverValue=silverItems.reduce((s,i)=>s+itemValue(i),0);
+
+ document.getElementById("goldHoldingCount").textContent=
+  new Intl.NumberFormat("de-DE").format(goldCount)+" Stück";
+ document.getElementById("silverHoldingCount").textContent=
+  new Intl.NumberFormat("de-DE").format(silverCount)+" Stück";
+
+ document.getElementById("goldHoldingWeight").textContent=grams(goldWeight);
+ document.getElementById("goldHoldingValue").textContent=money(goldValue);
+ document.getElementById("silverHoldingWeight").textContent=grams(silverWeight);
+ document.getElementById("silverHoldingValue").textContent=money(silverValue);
 
  const t=totals();
  document.getElementById("totalWeight").textContent=grams(t.weight);
@@ -549,9 +708,12 @@ function renderStock(){
     <span class="tag">${metal==="gold"?"Gold":"Silber"}</span>
    </div>
    <div class="item-details">
+    <div>Stück<strong class="private">${itemQuantity(i)}</strong></div>
     <div>Gewicht<strong class="private">${grams(w)}</strong></div>
     <div>Einkauf<strong class="private">${money(purchase)}</strong></div>
     <div>Aktueller Wert<strong class="private">${money(value)}</strong></div>
+   </div>
+   <div class="item-details">
     <div>Gewinn / Verlust<strong class="private ${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</strong></div>
    </div>
    <div class="item-actions">
